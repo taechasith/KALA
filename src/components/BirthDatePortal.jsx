@@ -1,11 +1,10 @@
-import { useState, useMemo } from "react"
+import { useEffect, useState, useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { DOCUMENTS, VIDEOS, AGENCIES } from "../data/manifest"
 import { startDecode } from "../data/decodeStore"
-import { SIGHTINGS, CATEGORIES, CREDIBILITY_COLORS, getZodiac, getSightingsByDate } from "../data/sightings"
+import { SIGHTINGS, CATEGORIES, CREDIBILITY_COLORS, getDaysInMonth, getZodiac, getSightingsByDate, isValidMonthDay } from "../data/sightings"
 
 const MONTH_NAMES = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"]
-const DAYS_IN_MONTH = [31,29,31,30,31,30,31,31,30,31,30,31]
 
 function pad(n) { return String(n).padStart(2,"0") }
 
@@ -231,8 +230,16 @@ export default function BirthDatePortal() {
   const [submitted, setSubmitted] = useState(false)
   const [modalDoc, setModalDoc] = useState(null)
 
-  const maxDay = month ? DAYS_IN_MONTH[parseInt(month) - 1] : 31
-  const monthDay = month && day ? `${pad(month)}-${pad(day)}` : null
+  const maxDay = month ? getDaysInMonth(month, year) : 31
+  const hasValidDate = month && day && isValidMonthDay(month, day, year)
+  const monthDay = hasValidDate ? `${pad(month)}-${pad(day)}` : null
+
+  useEffect(() => {
+    if (month && day && !isValidMonthDay(month, day, year)) {
+      setDay("")
+      setSubmitted(false)
+    }
+  }, [month, day, year])
 
   const results = useMemo(() => {
     if (!monthDay) return null
@@ -245,7 +252,7 @@ export default function BirthDatePortal() {
 
   const elementColors = { FIRE: "#F4B51F", EARTH: "#a3e635", AIR: "#00d4ff", WATER: "#818cf8" }
 
-  const handleSubmit = (e) => { e.preventDefault(); if (month && day) setSubmitted(true) }
+  const handleSubmit = (e) => { e.preventDefault(); if (hasValidDate) setSubmitted(true) }
   const handleReset = () => { setSubmitted(false); setMonth(""); setDay(""); setYear("") }
 
   return (
@@ -359,7 +366,7 @@ export default function BirthDatePortal() {
 
                 <motion.button
                   type="submit"
-                  disabled={!month || !day}
+                  disabled={!hasValidDate}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="w-full py-3 rounded-lg font-poster tracking-[0.25em] text-sm transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"

@@ -103,8 +103,31 @@ export const CREDIBILITY_COLORS = {
   LOW:       "#FF1E1E",
 }
 
+const DAYS_IN_MONTH = [31,28,31,30,31,30,31,31,30,31,30,31]
+
+export function isLeapYear(year) {
+  const y = parseInt(year)
+  if (!Number.isFinite(y)) return false
+  return y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)
+}
+
+export function getDaysInMonth(month, year = "") {
+  const m = parseInt(month)
+  if (!Number.isFinite(m) || m < 1 || m > 12) return 31
+  if (m === 2 && year && isLeapYear(year)) return 29
+  return DAYS_IN_MONTH[m - 1]
+}
+
+export function isValidMonthDay(month, day, year = "") {
+  const m = parseInt(month)
+  const d = parseInt(day)
+  if (!Number.isFinite(m) || !Number.isFinite(d)) return false
+  return m >= 1 && m <= 12 && d >= 1 && d <= getDaysInMonth(m, year)
+}
+
 // Western zodiac lookup by month/day
 export function getZodiac(month, day) {
+  if (!isValidMonthDay(month, day)) return null
   const m = parseInt(month)
   const d = parseInt(day)
   if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return { sign: "ARIES",       symbol: "♈", element: "FIRE",  dates: "Mar 21 – Apr 19", trait: "Pioneer. First contact seeker." }
