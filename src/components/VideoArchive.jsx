@@ -13,6 +13,22 @@ const DVIDS_IDS = {
   "DOD-V16": null, "DOD-V17": null, "DOD-V18": null,
   "DOD-V19": null, "DOD-V20": null, "DOD-V21": null,
   "DOD-V22": null, "DOD-V23": null, "DOD-V24": null,
+  // Release 3 — May 2026 (local files, no DVIDS embed)
+  "DOD-V25": null, "DOD-V26": null, "DOD-V27": null, "DOD-V28": null,
+  "DOD-V29": null, "DOD-V30": null, "DOD-V31": null, "DOD-V32": null,
+  "DOD-V33": null, "DOD-V34": null, "DOD-V35": null, "DOD-V36": null,
+  "DOD-V37": null, "DOD-V38": null, "DOD-V39": null, "DOD-V40": null,
+  "DOD-V41": null, "DOD-V42": null, "DOD-V43": null, "DOD-V44": null,
+  "DOD-V45": null, "DOD-V46": null, "DOD-V47": null, "DOD-V48": null,
+  "DOD-V49": null, "DOD-V50": null, "DOD-V51": null, "DOD-V52": null,
+  "DOD-V53": null, "DOD-V54": null, "DOD-V55": null, "DOD-V56": null,
+  "DOD-V57": null, "DOD-V58": null, "DOD-V59": null, "DOD-V60": null,
+  "DOD-V61": null, "DOD-V62": null, "DOD-V63": null, "DOD-V64": null,
+  "DOD-V65": null, "DOD-V66": null, "DOD-V67": null, "DOD-V68": null,
+  "DOD-V69": null, "DOD-V70": null, "DOD-V71": null, "DOD-V72": null,
+  "DOD-V73": null, "DOD-V74": null, "DOD-V75": null, "DOD-V76": null,
+  "DOD-V77": null, "DOD-V78": null, "DOD-V79": null, "DOD-V80": null,
+  "DOD-V81": null,
 }
 
 function formatSize(bytes) {
@@ -25,6 +41,10 @@ function VideoModal({ video, onClose }) {
   const dvidsId = DVIDS_IDS[video.id]
   const embedUrl = dvidsId ? `https://www.dvidshub.net/video/embed/${dvidsId}` : null
   const pageUrl  = dvidsId ? `https://www.dvidshub.net/video/${dvidsId}` : "https://www.dvidshub.net/search?q=UAP+unidentified"
+  const dataRoot = import.meta.env.VITE_DATA_ROOT || ""
+  const localSrc = video.localFile
+    ? (dataRoot ? `${dataRoot}uap052226/${video.localFile}` : `/data/uap052226/${video.localFile}`)
+    : null
   const [embedFailed, setEmbedFailed] = useState(false)
 
   return (
@@ -75,7 +95,15 @@ function VideoModal({ video, onClose }) {
           <div className="absolute bottom-3 left-3 w-6 h-6 pointer-events-none" style={{ zIndex:5, borderBottom:"2px solid rgba(244,181,31,0.4)", borderLeft:"2px solid rgba(244,181,31,0.4)" }} />
           <div className="absolute bottom-3 right-3 w-6 h-6 pointer-events-none" style={{ zIndex:5, borderBottom:"2px solid rgba(244,181,31,0.4)", borderRight:"2px solid rgba(244,181,31,0.4)" }} />
 
-          {embedUrl && !embedFailed ? (
+          {localSrc ? (
+            <video
+              src={localSrc}
+              controls
+              autoPlay={false}
+              className="absolute inset-0 w-full h-full"
+              style={{ background: "#000" }}
+            />
+          ) : embedUrl && !embedFailed ? (
             <iframe
               src={embedUrl}
               title={video.title}
@@ -114,7 +142,12 @@ function VideoModal({ video, onClose }) {
           )}
         </div>
 
-        {dvidsId && (
+        {localSrc ? (
+          <div className="flex items-center justify-between mt-2 px-1">
+            <p className="font-mono text-[0.55rem]" style={{ color: "rgba(79,137,147,0.5)" }}>LOCAL — DOD RELEASE 3, MAY 2026</p>
+            <p className="font-mono text-[0.55rem]" style={{ color: "rgba(79,137,147,0.4)" }}>DOD ID: {video.dvidshubId}</p>
+          </div>
+        ) : dvidsId ? (
           <div className="flex items-center justify-between mt-2 px-1">
             <a href={pageUrl} target="_blank" rel="noopener noreferrer"
               className="font-mono text-[0.55rem] transition-colors"
@@ -126,7 +159,7 @@ function VideoModal({ video, onClose }) {
             </a>
             <p className="font-mono text-[0.55rem]" style={{ color: "rgba(79,137,147,0.4)" }}>DVIDS ID: {dvidsId}</p>
           </div>
-        )}
+        ) : null}
       </motion.div>
     </motion.div>
   )
@@ -134,6 +167,7 @@ function VideoModal({ video, onClose }) {
 
 function VideoTile({ video, index, onClick }) {
   const dvidsId = DVIDS_IDS[video.id]
+  const isLocal = !!video.localFile
   const hue = (index * 33) % 40 + 170
   return (
     <motion.div
@@ -178,10 +212,12 @@ function VideoTile({ video, index, onClick }) {
         <span className="classified-stamp text-[0.4rem] px-1 py-0.5" style={{ color:"rgba(200,122,58,0.7)", borderColor:"rgba(200,122,58,0.3)", fontSize:"0.4rem" }}>DOD</span>
       </div>
 
-      {/* DVIDS badge if we have ID */}
-      {dvidsId && (
+      {/* Badge: LOCAL or DVIDS */}
+      {(dvidsId || isLocal) && (
         <div className="absolute top-2 right-2">
-          <span className="font-mono text-[0.4rem] px-1.5 py-0.5 rounded" style={{ background:"rgba(244,181,31,0.15)", color:"rgba(244,181,31,0.7)", border:"1px solid rgba(244,181,31,0.2)" }}>DVIDS</span>
+          <span className="font-mono text-[0.4rem] px-1.5 py-0.5 rounded" style={{ background:"rgba(244,181,31,0.15)", color:"rgba(244,181,31,0.7)", border:"1px solid rgba(244,181,31,0.2)" }}>
+            {isLocal ? "LOCAL" : "DVIDS"}
+          </span>
         </div>
       )}
 

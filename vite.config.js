@@ -12,6 +12,9 @@ const MIME_MAP = {
   '.png':  'image/png',
   '.jpg':  'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.mp4':  'video/mp4',
+  '.webm': 'video/webm',
+  '.mov':  'video/quicktime',
 }
 
 function serveDataPlugin() {
@@ -24,7 +27,9 @@ function serveDataPlugin() {
         try {
           const filename = decodeURIComponent(url.slice(6))
           if (!filename) return next()
-          const filepath = join(DATA_DIR, filename)
+          const filepath = filename.startsWith('uap052226/')
+            ? join(__dirname, 'data', filename)
+            : join(DATA_DIR, filename)
           if (!existsSync(filepath)) return next()
           const stat = statSync(filepath)
           if (!stat.isFile()) return next()

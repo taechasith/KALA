@@ -148,3 +148,27 @@ export function getZodiac(month, day) {
 export function getSightingsByDate(monthDay) {
   return SIGHTINGS.filter(s => s.date === monthDay).sort((a, b) => a.year - b.year)
 }
+
+function getSightingDateParts(sighting) {
+  const [month, day] = String(sighting.date || "").split("-").map(part => parseInt(part, 10))
+  return { month, day, year: parseInt(sighting.year, 10) }
+}
+
+export function getSightingsByTemporalParts({ month = "", day = "", year = "" } = {}) {
+  const selectedMonth = month ? parseInt(month, 10) : null
+  const selectedDay = day ? parseInt(day, 10) : null
+  const selectedYear = year ? parseInt(year, 10) : null
+
+  return SIGHTINGS
+    .filter(sighting => {
+      const parts = getSightingDateParts(sighting)
+      if (selectedMonth && parts.month !== selectedMonth) return false
+      if (selectedDay && parts.day !== selectedDay) return false
+      if (selectedYear && parts.year !== selectedYear) return false
+      return true
+    })
+    .sort((a, b) => {
+      const dateOrder = a.date.localeCompare(b.date)
+      return dateOrder || a.year - b.year
+    })
+}

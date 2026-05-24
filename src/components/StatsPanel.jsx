@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
-import { DOCUMENTS, STATS, AGENCIES, TYPES } from "../data/manifest"
+import { DOCUMENTS, STATS, AGENCIES, TYPES, ERAS } from "../data/manifest"
 
 function CountUp({ target, duration = 1500 }) {
   const [val, setVal] = useState(0)
@@ -53,14 +53,9 @@ export default function StatsPanel() {
       .reduce((acc,d)=>{ acc[d.location]=(acc[d.location]||0)+1; return acc },{})
   ).sort((a,b)=>b[1]-a[1]).slice(0,6)
 
-  const eraData = [
-    { label:"WWII",        range:"1944–45", color:"#a3e635" },
-    { label:"POST-WAR",    range:"1946–60", color:"#818cf8" },
-    { label:"COLD WAR",    range:"1961–79", color:"#a78bfa" },
-    { label:"MODERN I",    range:"1980–10", color:"#00ff88" },
-    { label:"MODERN II",   range:"2011–20", color:"#00d4ff" },
-    { label:"CURRENT",     range:"2021–26", color:"#ff4444" },
-  ]
+  const eraData = Object.entries(ERAS).map(([key, { label, range, color }]) => ({
+    key, label, color, range: `${range[0]}–${String(range[1]).slice(-2)}`,
+  }))
 
   return (
     <section className="relative min-h-screen overflow-hidden py-16 md:py-24 px-4" style={{ background:"rgba(6,17,22,0.72)" }}>
@@ -89,7 +84,7 @@ export default function StatsPanel() {
             { label:"TOTAL FILES",  value: STATS.totalDocs + STATS.totalVideos, suffix:"",      color:"#4F8993" },
             { label:"PDF DOCS",     value: STATS.totalDocs,                     suffix:"",      color:"#6b8cba" },
             { label:"DOD VIDEOS",   value: STATS.totalVideos,                   suffix:"",      color:"#c87a3a" },
-            { label:"YEAR SPAN",    value: 82,                                  suffix:" YR",   color:"#F4B51F" },
+            { label:"YEAR SPAN",    value: STATS.yearRange[1]-STATS.yearRange[0], suffix:" YR",   color:"#F4B51F" },
           ].map(({ label, value, suffix, color }) => (
             <motion.div
               key={label}
@@ -137,14 +132,15 @@ export default function StatsPanel() {
             >
               <h3 className="font-mono text-[0.6rem] tracking-widest mb-4" style={{ color:"rgba(79,137,147,0.6)" }}>TEMPORAL DISTRIBUTION</h3>
               <div className="space-y-2.5">
-                {eraData.map(({ label, range, color }) => {
+                {eraData.map(({ key, label, range, color }) => {
+                  const count = eraCounts[key] || 0
                   return (
-                    <div key={label} className="flex items-center gap-3">
+                    <div key={key} className="flex items-center gap-3">
                       <div className="w-16 text-right font-mono text-[0.55rem]" style={{ color }}>{range}</div>
                       <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background:"rgba(79,137,147,0.08)" }}>
                         <motion.div
                           initial={{ width: 0 }}
-                          whileInView={{ width: `${Math.max(((eraCounts[label] || 1) / STATS.totalDocs) * 100, 2)}%` }}
+                          whileInView={{ width: `${Math.max((count / STATS.totalDocs) * 100, count > 0 ? 2 : 0)}%` }}
                           viewport={{ once: true }}
                           transition={{ duration: 1.2, ease:"easeOut", delay:0.1 }}
                           className="h-full rounded-full"
@@ -152,7 +148,7 @@ export default function StatsPanel() {
                         />
                       </div>
                       <div className="w-8 font-mono text-[0.55rem] text-right" style={{ color:"rgba(79,137,147,0.5)" }}>
-                        {eraCounts[label] || "—"}
+                        {count || "—"}
                       </div>
                     </div>
                   )

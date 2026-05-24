@@ -13,6 +13,7 @@ const VideoArchive = lazy(() => import("./components/VideoArchive"))
 const AIDecoder = lazy(() => import("./components/AIDecoder"))
 const DataCorrelation = lazy(() => import("./components/DataCorrelation"))
 const BirthDatePortal = lazy(() => import("./components/BirthDatePortal"))
+const SubmitEvidence = lazy(() => import("./components/SubmitEvidence"))
 
 function DecodeToast() {
   const [toast, setToast] = useState(null)
@@ -243,6 +244,14 @@ export default function App() {
           <ErrorBoundary>
             <Suspense fallback={<SectionLoader label="Calibrating temporal resonance..." />}>
               <BirthDatePortal />
+            </Suspense>
+          </ErrorBoundary>
+        </div>
+
+        <div id="submit" className="nav-target snap-section">
+          <ErrorBoundary>
+            <Suspense fallback={<SectionLoader label="Opening secure channel..." />}>
+              <SubmitEvidence />
             </Suspense>
           </ErrorBoundary>
         </div>

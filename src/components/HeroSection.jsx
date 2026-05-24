@@ -262,7 +262,7 @@ export default function HeroSection() {
           { label: "VIDEOS", value: STATS.totalVideos },
           { label: "AGENCIES", value: STATS.agencies },
           { label: "LOCATIONS", value: STATS.locations },
-          { label: "YEAR SPAN", value: "82 YRS" },
+          { label: "YEAR SPAN", value: `${STATS.yearRange[1]-STATS.yearRange[0]} YRS` },
         ].map(({ label, value }) => (
           <div key={label} className="text-center">
             <div className="font-poster text-2xl md:text-3xl leading-none" style={{ color: "#F4B51F" }}>{value}</div>

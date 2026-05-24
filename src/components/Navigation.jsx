@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { id: "video", label: "FOOTAGE", short: "▶" },
   { id: "decoder",    label: "DECODE",    short: "⌬" },
   { id: "birthdate",  label: "RESONANCE", short: "★" },
+  { id: "submit",     label: "SUBMIT",    short: "⬆" },
 ]
 
 function scrollToSection(id, attempt = 0) {

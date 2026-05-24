@@ -15,8 +15,9 @@ if (!HF_TOKEN || !HF_REPO) {
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 const DATA_DIRS = [
-  join(__dirname, "data", "Release_1", "Release_1"),
-  join(__dirname, "data", "khaokala movie"),
+  { dir: join(__dirname, "data", "Release_1", "Release_1"), prefix: "" },
+  { dir: join(__dirname, "data", "khaokala movie"),          prefix: "" },
+  { dir: join(__dirname, "data", "uap052226"),               prefix: "uap052226/" },
 ]
 
 const repo = { type: "dataset", name: HF_REPO }
@@ -25,16 +26,17 @@ const credentials = { accessToken: HF_TOKEN }
 const MIME = {
   ".pdf": "application/pdf", ".png": "image/png",
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+  ".mp4": "video/mp4", ".webm": "video/webm",
 }
 
 const BATCH_SIZE = 10  // files per commit — keeps under rate limit
 
 async function main() {
   const allFiles = []
-  for (const dir of DATA_DIRS) {
+  for (const { dir, prefix } of DATA_DIRS) {
     const files = readdirSync(dir)
       .filter(f => statSync(join(dir, f)).isFile())
-      .map(f => ({ filename: f, dir }))
+      .map(f => ({ filename: f, dir, hfPath: prefix + f }))
     allFiles.push(...files)
   }
   console.log(`Found ${allFiles.length} files → ${HF_REPO}\n`)
@@ -42,12 +44,12 @@ async function main() {
   // Filter out already-uploaded files
   console.log("Checking which files already exist on HF...")
   const toUpload = []
-  for (const { filename, dir } of allFiles) {
+  for (const { filename, dir, hfPath } of allFiles) {
     try {
-      const exists = await fileExists({ repo, credentials, path: filename })
-      if (exists) { console.log(`  SKIP: ${filename}`); continue }
+      const exists = await fileExists({ repo, credentials, path: hfPath })
+      if (exists) { console.log(`  SKIP: ${hfPath}`); continue }
     } catch { /* treat as not exists */ }
-    toUpload.push({ filename, dir })
+    toUpload.push({ filename, dir, hfPath })
   }
 
   console.log(`\n${toUpload.length} files to upload in batches of ${BATCH_SIZE}\n`)
@@ -59,14 +61,14 @@ async function main() {
     const batchNum = Math.floor(i / BATCH_SIZE) + 1
     const totalBatches = Math.ceil(toUpload.length / BATCH_SIZE)
 
-    console.log(`Batch ${batchNum}/${totalBatches}: ${batch.map(b=>b.filename).join(", ")}`)
+    console.log(`Batch ${batchNum}/${totalBatches}: ${batch.map(b=>b.hfPath).join(", ")}`)
 
     try {
-      const files = batch.map(({ filename, dir }) => {
+      const files = batch.map(({ filename, dir, hfPath }) => {
         const filepath = join(dir, filename)
         const bytes = readFileSync(filepath)
         const mime = MIME[extname(filename).toLowerCase()] || "application/octet-stream"
-        return { path: filename, content: new Blob([bytes], { type: mime }) }
+        return { path: hfPath, content: new Blob([bytes], { type: mime }) }
       })
 
       await uploadFiles({

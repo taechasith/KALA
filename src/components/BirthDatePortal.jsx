@@ -2,11 +2,40 @@ import { useEffect, useState, useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { DOCUMENTS, VIDEOS, AGENCIES } from "../data/manifest"
 import { startDecode } from "../data/decodeStore"
-import { SIGHTINGS, CATEGORIES, CREDIBILITY_COLORS, getDaysInMonth, getZodiac, getSightingsByDate, isValidMonthDay } from "../data/sightings"
+import { SIGHTINGS, CATEGORIES, CREDIBILITY_COLORS, getDaysInMonth, getZodiac, getSightingsByTemporalParts, isValidMonthDay } from "../data/sightings"
 
 const MONTH_NAMES = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"]
 
 function pad(n) { return String(n).padStart(2,"0") }
+
+function formatSightingDate(sighting) {
+  const [month, day] = String(sighting.date || "").split("-")
+  const monthName = MONTH_NAMES[parseInt(month, 10) - 1]
+  return [monthName && day ? `${monthName} ${day}` : sighting.date, sighting.year].filter(Boolean).join(" ")
+}
+
+function getTemporalLabel({ month, day, year }) {
+  const parts = []
+  if (month) parts.push(`MONTH ${MONTH_NAMES[parseInt(month)-1]}`)
+  if (day) parts.push(`DAY ${pad(day)}`)
+  if (year) parts.push(`YEAR ${year}`)
+  return parts.join(" / ")
+}
+
+function getYearRange() {
+  const years = [
+    ...SIGHTINGS.map(item => item.year),
+    ...DOCUMENTS.map(item => item.year),
+    ...VIDEOS.map(item => item.year),
+    new Date().getFullYear(),
+  ]
+    .map(year => parseInt(year, 10))
+    .filter(Number.isFinite)
+
+  const min = Math.min(...years)
+  const max = Math.max(...years)
+  return Array.from({ length: max - min + 1 }, (_, i) => max - i)
+}
 
 function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -117,7 +146,6 @@ function DocModal({ doc, onClose }) {
 
 // ── Sighting card ────────────────────────────────────────────────────────────
 function SightingCard({ s, index }) {
-  const [expanded, setExpanded] = useState(false)
   const cat = CATEGORIES[s.category] || CATEGORIES.UNKNOWN
   const credColor = CREDIBILITY_COLORS[s.credibility] || "#4F8993"
 
@@ -126,14 +154,13 @@ function SightingCard({ s, index }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.07, duration: 0.4 }}
-      className="rounded-lg overflow-hidden cursor-pointer"
+      className="rounded-lg overflow-hidden"
       style={{ background: "rgba(6,17,22,0.8)", border: "1px solid rgba(79,137,147,0.2)" }}
-      onClick={() => setExpanded(!expanded)}
     >
       <div className="p-4">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1 flex-wrap">
+            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
               <span className="font-mono text-[0.5rem] tracking-widest px-1.5 py-0.5 rounded" style={{ background: `${cat.color}15`, color: cat.color, border: `1px solid ${cat.color}30` }}>
                 {cat.icon} {cat.label}
               </span>
@@ -143,28 +170,15 @@ function SightingCard({ s, index }) {
             </div>
             <h4 className="font-poster text-base tracking-wider" style={{ color: "#E9F3F1" }}>{s.title}</h4>
             <p className="font-mono text-[0.6rem] mt-0.5" style={{ color: "rgba(79,137,147,0.7)" }}>
-              {s.year} · {s.location}
+              {formatSightingDate(s)} · {s.location}
             </p>
           </div>
-          <div className="text-right shrink-0">
-            <p className="font-poster text-2xl" style={{ color: "rgba(244,181,31,0.4)" }}>{s.year}</p>
-            <p className="font-mono text-[0.45rem]" style={{ color: "rgba(79,137,147,0.35)" }}>TAP TO EXPAND</p>
-          </div>
+          <p className="font-poster text-2xl shrink-0" style={{ color: "rgba(244,181,31,0.4)" }}>{s.year}</p>
         </div>
 
-        <AnimatePresence>
-          {expanded && (
-            <motion.p
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="font-mono text-[0.65rem] leading-relaxed mt-3 pt-3"
-              style={{ color: "rgba(233,243,241,0.65)", borderTop: "1px solid rgba(79,137,147,0.1)" }}
-            >
-              {s.description}
-            </motion.p>
-          )}
-        </AnimatePresence>
+        <p className="font-mono text-[0.65rem] leading-relaxed pt-3" style={{ color: "rgba(233,243,241,0.65)", borderTop: "1px solid rgba(79,137,147,0.1)" }}>
+          {s.description}
+        </p>
       </div>
     </motion.div>
   )
@@ -173,27 +187,65 @@ function SightingCard({ s, index }) {
 // ── Archive doc card (clickable → modal) ─────────────────────────────────────
 function DocCard({ doc, index, onOpen }) {
   const agency = AGENCIES[doc.agency] || { color: "#4F8993", label: doc.agency, icon: "◈" }
+  const sizeLabel = doc.size > 1048576
+    ? `${(doc.size / 1048576).toFixed(1)} MB`
+    : `${(doc.size / 1024).toFixed(0)} KB`
+
   return (
     <motion.div
       initial={{ opacity: 0, x: -16 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.06, duration: 0.35 }}
       onClick={() => onOpen(doc)}
-      className="flex items-center gap-3 px-3 py-2.5 rounded cursor-pointer group transition-all"
+      className="rounded-lg px-4 py-3 cursor-pointer group transition-all"
       style={{ background: "rgba(6,17,22,0.6)", border: "1px solid rgba(79,137,147,0.15)" }}
-      onMouseEnter={e => { e.currentTarget.style.border = `1px solid ${agency.color}40`; e.currentTarget.style.background = `rgba(6,17,22,0.9)` }}
+      onMouseEnter={e => { e.currentTarget.style.border = `1px solid ${agency.color}40`; e.currentTarget.style.background = "rgba(6,17,22,0.9)" }}
       onMouseLeave={e => { e.currentTarget.style.border = "1px solid rgba(79,137,147,0.15)"; e.currentTarget.style.background = "rgba(6,17,22,0.6)" }}
     >
-      <span className="font-mono text-xs shrink-0" style={{ color: agency.color }}>{agency.icon}</span>
-      <div className="flex-1 min-w-0">
-        <p className="font-mono text-[0.6rem] truncate transition-colors" style={{ color: "rgba(233,243,241,0.7)" }}>{doc.title}</p>
-        <p className="font-mono text-[0.5rem]" style={{ color: "rgba(79,137,147,0.5)" }}>{doc.agency} · {doc.type}</p>
+      {/* Top row */}
+      <div className="flex items-start justify-between gap-2 mb-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="font-mono text-xs shrink-0" style={{ color: agency.color }}>{agency.icon}</span>
+          <span className="font-mono text-[0.5rem] tracking-widest px-1.5 py-0.5 rounded shrink-0"
+            style={{ color: agency.color, border: `1px solid ${agency.color}40`, background: `${agency.color}10` }}>
+            {agency.label}
+          </span>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {doc.redacted && (
+            <span className="font-mono text-[0.45rem] px-1.5 py-0.5 rounded" style={{ background: "rgba(255,30,30,0.1)", color: "#FF1E1E", border: "1px solid rgba(255,30,30,0.2)" }}>REDACTED</span>
+          )}
+          <span className="font-mono text-[0.5rem] opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: agency.color }}>OPEN →</span>
+        </div>
       </div>
-      <div className="flex items-center gap-2 shrink-0">
-        {doc.redacted && (
-          <span className="font-mono text-[0.45rem] px-1.5 py-0.5 rounded" style={{ background: "rgba(255,30,30,0.1)", color: "#FF1E1E", border: "1px solid rgba(255,30,30,0.2)" }}>REDACTED</span>
+
+      {/* Title */}
+      <p className="font-mono text-xs font-medium leading-snug mb-2.5" style={{ color: "rgba(233,243,241,0.85)" }}>{doc.title}</p>
+
+      {/* Detail chips */}
+      <div className="flex flex-wrap gap-x-3 gap-y-1 pt-2" style={{ borderTop: "1px solid rgba(79,137,147,0.08)" }}>
+        <span className="font-mono text-[0.5rem]" style={{ color: "rgba(79,137,147,0.5)" }}>
+          ◷ {doc.year || "DATE UNK"}
+        </span>
+        <span className="font-mono text-[0.5rem]" style={{ color: "rgba(79,137,147,0.5)" }}>
+          ◎ {doc.location}
+        </span>
+        <span className="font-mono text-[0.5rem]" style={{ color: "rgba(79,137,147,0.5)" }}>
+          ◈ {doc.type?.replace(/-/g, " ").toUpperCase()}
+        </span>
+        <span className="font-mono text-[0.5rem]" style={{ color: "rgba(79,137,147,0.5)" }}>
+          ▣ {sizeLabel}
+        </span>
+        {doc.era && (
+          <span className="font-mono text-[0.5rem]" style={{ color: "rgba(79,137,147,0.5)" }}>
+            ⌬ {doc.era}
+          </span>
         )}
-        <span className="font-mono text-[0.5rem] opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: agency.color }}>OPEN →</span>
+        {doc.release === "02" && (
+          <span className="font-mono text-[0.45rem] px-1 py-0.5 rounded" style={{ color: "#22c55e", border: "1px solid rgba(34,197,94,0.3)", background: "rgba(34,197,94,0.08)" }}>
+            RELEASE 02
+          </span>
+        )}
       </div>
     </motion.div>
   )
@@ -229,10 +281,13 @@ export default function BirthDatePortal() {
   const [year, setYear] = useState("")
   const [submitted, setSubmitted] = useState(false)
   const [modalDoc, setModalDoc] = useState(null)
+  const yearOptions = useMemo(() => getYearRange(), [])
 
   const maxDay = month ? getDaysInMonth(month, year) : 31
-  const hasValidDate = month && day && isValidMonthDay(month, day, year)
-  const monthDay = hasValidDate ? `${pad(month)}-${pad(day)}` : null
+  const hasTemporalQuery = Boolean(month || day || year)
+  const hasValidDateSelection = !(month && day) || isValidMonthDay(month, day, year)
+  const canScan = hasTemporalQuery && hasValidDateSelection
+  const queryLabel = getTemporalLabel({ month, day, year })
 
   useEffect(() => {
     if (month && day && !isValidMonthDay(month, day, year)) {
@@ -242,17 +297,17 @@ export default function BirthDatePortal() {
   }, [month, day, year])
 
   const results = useMemo(() => {
-    if (!monthDay) return null
-    const sightings = getSightingsByDate(monthDay)
+    if (!hasTemporalQuery) return null
+    const sightings = getSightingsByTemporalParts({ month, day, year })
     const archiveDocs = year ? DOCUMENTS.filter(d => d.year === parseInt(year)) : []
     const archiveVideos = year ? VIDEOS.filter(v => v.year === parseInt(year)) : []
-    const zodiac = getZodiac(month, day)
+    const zodiac = month && day && hasValidDateSelection ? getZodiac(month, day) : null
     return { sightings, archiveDocs, archiveVideos, zodiac }
-  }, [monthDay, month, day, year])
+  }, [hasTemporalQuery, hasValidDateSelection, month, day, year])
 
   const elementColors = { FIRE: "#F4B51F", EARTH: "#a3e635", AIR: "#00d4ff", WATER: "#818cf8" }
 
-  const handleSubmit = (e) => { e.preventDefault(); if (hasValidDate) setSubmitted(true) }
+  const handleSubmit = (e) => { e.preventDefault(); if (canScan) setSubmitted(true) }
   const handleReset = () => { setSubmitted(false); setMonth(""); setDay(""); setYear("") }
 
   return (
@@ -289,7 +344,7 @@ export default function BirthDatePortal() {
             className="font-mono text-xs mt-4"
             style={{ color: "rgba(79,137,147,0.6)" }}
           >
-            Enter birth date · Cross-reference UAP encounter history · Discover what was witnessed on your day
+            Select any birth date part · Cross-reference UAP encounter history · Discover matching records
           </motion.p>
         </div>
 
@@ -315,12 +370,11 @@ export default function BirthDatePortal() {
                     <label className="block font-mono text-[0.55rem] tracking-widest mb-2" style={{ color: "rgba(79,137,147,0.6)" }}>MONTH</label>
                     <select
                       value={month}
-                      onChange={e => { setMonth(e.target.value); setDay("") }}
-                      required
+                      onChange={e => setMonth(e.target.value)}
                       className="w-full rounded-lg px-3 py-2.5 font-mono text-xs appearance-none cursor-pointer"
                       style={{ background: "rgba(6,17,22,0.8)", border: "1px solid rgba(79,137,147,0.3)", color: month ? "#E9F3F1" : "rgba(79,137,147,0.4)", outline: "none" }}
                     >
-                      <option value="" disabled>SELECT</option>
+                      <option value="" style={{ background: "#061116" }}>ANY</option>
                       {MONTH_NAMES.map((m, i) => (
                         <option key={i+1} value={i+1} style={{ background: "#061116" }}>{pad(i+1)} · {m}</option>
                       ))}
@@ -333,12 +387,10 @@ export default function BirthDatePortal() {
                     <select
                       value={day}
                       onChange={e => setDay(e.target.value)}
-                      required
-                      disabled={!month}
-                      className="w-full rounded-lg px-3 py-2.5 font-mono text-xs appearance-none cursor-pointer disabled:opacity-40"
+                      className="w-full rounded-lg px-3 py-2.5 font-mono text-xs appearance-none cursor-pointer"
                       style={{ background: "rgba(6,17,22,0.8)", border: "1px solid rgba(79,137,147,0.3)", color: day ? "#E9F3F1" : "rgba(79,137,147,0.4)", outline: "none" }}
                     >
-                      <option value="" disabled>SELECT</option>
+                      <option value="" style={{ background: "#061116" }}>ANY</option>
                       {Array.from({ length: maxDay }, (_, i) => i + 1).map(d => (
                         <option key={d} value={d} style={{ background: "#061116" }}>{pad(d)}</option>
                       ))}
@@ -348,7 +400,7 @@ export default function BirthDatePortal() {
                   {/* Year (optional) */}
                   <div className="col-span-2 md:col-span-1">
                     <label className="block font-mono text-[0.55rem] tracking-widest mb-2" style={{ color: "rgba(79,137,147,0.6)" }}>
-                      BIRTH YEAR <span style={{ color: "rgba(79,137,147,0.35)" }}>(optional)</span>
+                      YEAR
                     </label>
                     <select
                       value={year}
@@ -356,8 +408,8 @@ export default function BirthDatePortal() {
                       className="w-full rounded-lg px-3 py-2.5 font-mono text-xs appearance-none cursor-pointer"
                       style={{ background: "rgba(6,17,22,0.8)", border: "1px solid rgba(79,137,147,0.3)", color: year ? "#E9F3F1" : "rgba(79,137,147,0.4)", outline: "none" }}
                     >
-                      <option value="" style={{ background: "#061116" }}>SKIP</option>
-                      {Array.from({ length: 83 }, (_, i) => 2026 - i).map(y => (
+                      <option value="" style={{ background: "#061116" }}>ANY</option>
+                      {yearOptions.map(y => (
                         <option key={y} value={y} style={{ background: "#061116" }}>{y}</option>
                       ))}
                     </select>
@@ -366,7 +418,7 @@ export default function BirthDatePortal() {
 
                 <motion.button
                   type="submit"
-                  disabled={!hasValidDate}
+                  disabled={!canScan}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="w-full py-3 rounded-lg font-poster tracking-[0.25em] text-sm transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
@@ -374,6 +426,11 @@ export default function BirthDatePortal() {
                 >
                   SCAN TEMPORAL RECORD
                 </motion.button>
+                {!hasTemporalQuery && (
+                  <p className="font-mono text-[0.55rem] text-center" style={{ color: "rgba(79,137,147,0.45)" }}>
+                    Select a day, month, year, or any combination.
+                  </p>
+                )}
               </form>
             </motion.div>
           ) : (
@@ -423,8 +480,8 @@ export default function BirthDatePortal() {
                   <div>
                     <p className="font-mono text-[0.5rem] tracking-[0.3em]" style={{ color: "rgba(79,137,147,0.5)" }}>TEMPORAL MATCH · HISTORICAL RECORD</p>
                     <h3 className="font-poster text-xl tracking-wider mt-0.5" style={{ color: "#E9F3F1" }}>
-                      UAP INCIDENTS ON{" "}
-                      <span style={{ color: "#F4B51F" }}>{MONTH_NAMES[parseInt(month)-1]} {pad(day)}</span>
+                      UAP INCIDENTS MATCHING{" "}
+                      <span style={{ color: "#F4B51F" }}>{queryLabel}</span>
                     </h3>
                   </div>
                   <div className="text-right">
@@ -443,7 +500,7 @@ export default function BirthDatePortal() {
                   <div className="rounded-xl p-8 text-center" style={{ background: "rgba(6,17,22,0.5)", border: "1px solid rgba(79,137,147,0.1)" }}>
                     <p className="font-poster text-2xl mb-2" style={{ color: "rgba(79,137,147,0.3)" }}>NO RECORD</p>
                     <p className="font-mono text-[0.6rem]" style={{ color: "rgba(79,137,147,0.4)" }}>
-                      No documented UAP incidents on this date · Archive covers notable cases 1938–2021
+                      No documented UAP incidents match these coordinates · Archive covers notable cases 1938–2021
                     </p>
                   </div>
                 )}

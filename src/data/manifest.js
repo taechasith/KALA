@@ -1,8 +1,8 @@
-const WAR_GOV = "https://www.war.gov/medialink/ufo/release_1/"
+const WAR_GOV_BASE = "https://www.war.gov/medialink/ufo/"
 
-export function warGovThumb(filename) {
+export function warGovThumb(filename, release = "1") {
   const name = filename.toLowerCase().replace(/\s+/g, "-").replace(/\.(pdf|png|jpe?g)$/i, ".jpg")
-  return WAR_GOV + "thumbnail/" + name
+  return `${WAR_GOV_BASE}release_${release}/thumbnail/${name}`
 }
 
 export const AGENCIES = {
@@ -14,6 +14,9 @@ export const AGENCIES = {
   ARMY:     { label: "US Army",          color: "#a3e635", bg: "rgba(163,230,53,0.12)",  icon: "⭐" },
   VIDEO:    { label: "DOD Video",        color: "#f97316", bg: "rgba(249,115,22,0.12)",  icon: "📹" },
   KHAOKALA: { label: "กลุ่มเขากะลา",    color: "#d4a017", bg: "rgba(212,160,23,0.12)",  icon: "⛰" },
+  CIA:      { label: "CIA",              color: "#ef4444", bg: "rgba(239,68,68,0.12)",   icon: "🕵" },
+  DOE:      { label: "Dept. of Energy",  color: "#22c55e", bg: "rgba(34,197,94,0.12)",   icon: "⚛" },
+  ODNI:     { label: "ODNI",             color: "#3b82f6", bg: "rgba(59,130,246,0.12)",  icon: "◈" },
 }
 
 export const TYPES = {
@@ -74,6 +77,11 @@ export const LOCATIONS = {
   "Phetchaburi, Thailand":  { lat: 13.1, lng: 99.9,  region: "Southeast Asia" },
   "Sing Buri, Thailand":    { lat: 14.9, lng: 100.4, region: "Southeast Asia" },
   "Thailand":               { lat: 15.0, lng: 100.5, region: "Southeast Asia" },
+  "USSR":                   { lat: 55.7, lng: 37.6,  region: "Russia" },
+  "PANTEX Plant, Texas":    { lat: 35.2, lng: -101.5, region: "North America" },
+  "Los Alamos, New Mexico": { lat: 35.9, lng: -106.3, region: "North America" },
+  "Pajarito, New Mexico":   { lat: 35.8, lng: -106.4, region: "North America" },
+  "Sandia, New Mexico":     { lat: 35.1, lng: -106.5, region: "North America" },
 }
 
 function era(year) {
@@ -273,6 +281,14 @@ export const DOCUMENTS = [
   { id:"KK-056", agency:"KHAOKALA", type:"photo-series", year:1999, title:"Phetchaburi Pilgrimage — Pristida Buttrachai and Satitham Phensuk Travel to Join Ceremony",             location:"Phetchaburi, Thailand",  filename:"700471732_2765000073862757_5148354855881622894_n.jpg",   size:70158,  redacted:false },
   { id:"KK-057", agency:"KHAOKALA", type:"photo-series", year:1999, title:"Kuan Im Park — Spacecraft Model Display with Extraterrestrial Contact and Disaster Warning Information", location:"Phetchaburi, Thailand",  filename:"700529692_1686940389051126_6394925251435708041_n.jpg",   size:102605, redacted:false },
   { id:"KK-058", agency:"KHAOKALA", type:"photo-series", year:1997, title:"Dr. Thepphanom Leads Crowd — Walks to Telepathic Contact Site with Followers Gathered Around",         location:"Nakhon Sawan, Thailand", filename:"700678742_1284718107111570_3274811615342309566_n.jpg",   size:58655,  redacted:false },
+
+  // ── RELEASE 02 ──────────────────────────────────────────────────────────────
+  { id:"CIA-D001",  agency:"CIA",  type:"intelligence", year:1973, title:"Intelligence Information Report — USSR 1973",             location:"USSR",                   filename:"CIA-UAP-D001_Intelligence_Information_Report_USSR_1973.pdf", size:154038,   redacted:false, release:"02" },
+  { id:"DOE-D001",  agency:"DOE",  type:"photo",        year:null, title:"PANTEX Plant — Image",                                    location:"PANTEX Plant, Texas",    filename:"DOE-UAP-D001_PANTEX_Image.pdf",                              size:164108,   redacted:false, release:"02" },
+  { id:"DOE-D002",  agency:"DOE",  type:"email",        year:null, title:"James Tuck Correspondence",                               location:"Los Alamos, New Mexico", filename:"DOE-UAP-D002_JamesTuck_Correspondence.pdf",                  size:554461,   redacted:false, release:"02" },
+  { id:"DOE-D003",  agency:"DOE",  type:"report",       year:null, title:"Pajarito Astronomers — Report",                          location:"Pajarito, New Mexico",   filename:"DOE-UAP-D003_Pajarito_Astronomers.pdf",                      size:360462,   redacted:false, release:"02" },
+  { id:"DOW-D17",   agency:"DOW",  type:"email",        year:null, title:"General Correspondence — Sandia National Laboratories",   location:"Sandia, New Mexico",     filename:"DOW-UAP-D017_General_Correspondence_Of_Sandia.pdf",          size:68764801, redacted:false, release:"02" },
+  { id:"ODNI-D001", agency:"ODNI", type:"intelligence", year:null, title:"USPER Narrative — Senior USIC",                          location:"Unknown",                filename:"ODNI-UAP-D001_USPER_Narrative_Senior_USIC.pdf",              size:34195,    redacted:false, release:"02" },
 ].map(d => ({ ...d, era: era(d.year) }))
 
 // 24 DOD Videos (DVIDS hosted)
@@ -301,6 +317,70 @@ export const VIDEOS = [
   { id:"DOD-V22", dvidshubId:"111689123", title:"UAP Encounter — Middle East 2025",     location:"Middle East",    year:2025, agency:"VIDEO", size:14908599  },
   { id:"DOD-V23", dvidshubId:"111689133", title:"UAP Contact — Western US May 2026",    location:"Western US",     year:2026, agency:"VIDEO", size:3005135   },
   { id:"DOD-V24", dvidshubId:"111689142", title:"UAP Debrief — Army 2026",              location:"Unknown",        year:2026, agency:"VIDEO", size:15963093  },
+
+  // ── RELEASE 3 — May 2026 (uap052226) ──────────────────────────────────────
+  // Series 111719xxx — Middle East / Arabian Region (26 clips)
+  { id:"DOD-V25", dvidshubId:"111719709", title:"UAP Intercept — Arabian Gulf [May 2026]",          location:"Arabian Gulf",      year:2026, agency:"VIDEO", size:3097929,   localFile:"video_2605_DOD_111719709_DOD_111719709.mp4" },
+  { id:"DOD-V26", dvidshubId:"111719715", title:"Fast Mover Detection — Persian Gulf [May 2026]",   location:"Persian Gulf",      year:2026, agency:"VIDEO", size:154578710,  localFile:"video_2605_DOD_111719715_DOD_111719715.mp4" },
+  { id:"DOD-V27", dvidshubId:"111719718", title:"Multi-Object UAP — Middle East [May 2026]",        location:"Middle East",       year:2026, agency:"VIDEO", size:513733696,  localFile:"video_2605_DOD_111719718_DOD_111719718.mp4" },
+  { id:"DOD-V28", dvidshubId:"111719723", title:"UAP Radar Lock — Arabian Sea [May 2026]",          location:"Arabian Sea",       year:2026, agency:"VIDEO", size:2765075,    localFile:"video_2605_DOD_111719723_DOD_111719723.mp4" },
+  { id:"DOD-V29", dvidshubId:"111719726", title:"UAP Track — Strait of Hormuz [May 2026]",          location:"Strait of Hormuz",  year:2026, agency:"VIDEO", size:61733262,   localFile:"video_2605_DOD_111719726_DOD_111719726.mp4" },
+  { id:"DOD-V30", dvidshubId:"111719730", title:"UAP Observation — Gulf of Aden [May 2026]",        location:"Gulf of Aden",      year:2026, agency:"VIDEO", size:59014273,   localFile:"video_2605_DOD_111719730_DOD_111719730.mp4" },
+  { id:"DOD-V31", dvidshubId:"111719732", title:"UAP Contact — Arabian Gulf [May 2026]",            location:"Arabian Gulf",      year:2026, agency:"VIDEO", size:17633158,   localFile:"video_2605_DOD_111719732_DOD_111719732.mp4" },
+  { id:"DOD-V32", dvidshubId:"111719736", title:"UAP Scan — Persian Gulf [May 2026]",               location:"Persian Gulf",      year:2026, agency:"VIDEO", size:99366171,   localFile:"video_2605_DOD_111719736_DOD_111719736.mp4" },
+  { id:"DOD-V33", dvidshubId:"111719739", title:"Transmedium Object — Middle East [May 2026]",      location:"Middle East",       year:2026, agency:"VIDEO", size:113393509,  localFile:"video_2605_DOD_111719739_DOD_111719739.mp4" },
+  { id:"DOD-V34", dvidshubId:"111719741", title:"UAP Formation — Strait of Hormuz [May 2026]",      location:"Strait of Hormuz",  year:2026, agency:"VIDEO", size:154390913,  localFile:"video_2605_DOD_111719741_DOD_111719741.mp4" },
+  { id:"DOD-V35", dvidshubId:"111719746", title:"UAP Hover Event — Arabian Sea [May 2026]",         location:"Arabian Sea",       year:2026, agency:"VIDEO", size:119593826,  localFile:"video_2605_DOD_111719746_DOD_111719746.mp4" },
+  { id:"DOD-V36", dvidshubId:"111719752", title:"UAP Intercept — Iraq [May 2026]",                  location:"Iraq",              year:2026, agency:"VIDEO", size:32239151,   localFile:"video_2605_DOD_111719752_DOD_111719752.mp4" },
+  { id:"DOD-V37", dvidshubId:"111719795", title:"UAP Track — Syria Airspace [May 2026]",            location:"Syria",             year:2026, agency:"VIDEO", size:14381232,   localFile:"video_2605_DOD_111719795_DOD_111719795.mp4" },
+  { id:"DOD-V38", dvidshubId:"111719799", title:"Ballistic UAP — Middle East [May 2026]",           location:"Middle East",       year:2026, agency:"VIDEO", size:35570662,   localFile:"video_2605_DOD_111719799_DOD_111719799.mp4" },
+  { id:"DOD-V39", dvidshubId:"111719800", title:"Multi-Sensor UAP — Arabian Gulf [May 2026]",       location:"Arabian Gulf",      year:2026, agency:"VIDEO", size:222778312,  localFile:"video_2605_DOD_111719800_DOD_111719800.mp4" },
+  { id:"DOD-V40", dvidshubId:"111719804", title:"Fast Mover — Persian Gulf [May 2026]",             location:"Persian Gulf",      year:2026, agency:"VIDEO", size:193680331,  localFile:"video_2605_DOD_111719804_DOD_111719804.mp4" },
+  { id:"DOD-V41", dvidshubId:"111719807", title:"UAP Encounter — Strait of Hormuz [May 2026]",      location:"Strait of Hormuz",  year:2026, agency:"VIDEO", size:72994733,   localFile:"video_2605_DOD_111719807_DOD_111719807.mp4" },
+  { id:"DOD-V42", dvidshubId:"111719809", title:"UAP Event — Iraq [May 2026]",                      location:"Iraq",              year:2026, agency:"VIDEO", size:71521409,   localFile:"video_2605_DOD_111719809_DOD_111719809.mp4" },
+  { id:"DOD-V43", dvidshubId:"111719813", title:"UAP Engagement — Syria Corridor [May 2026]",       location:"Syria",             year:2026, agency:"VIDEO", size:102195741,  localFile:"video_2605_DOD_111719813_DOD_111719813.mp4" },
+  { id:"DOD-V44", dvidshubId:"111719823", title:"Formation Sighting — Gulf of Aden [May 2026]",     location:"Gulf of Aden",      year:2026, agency:"VIDEO", size:232010970,  localFile:"video_2605_DOD_111719823_DOD_111719823.mp4" },
+  { id:"DOD-V45", dvidshubId:"111719828", title:"UAP Contact — Arabian Sea [May 2026]",             location:"Arabian Sea",       year:2026, agency:"VIDEO", size:155089788,  localFile:"video_2605_DOD_111719828_DOD_111719828.mp4" },
+  { id:"DOD-V46", dvidshubId:"111719833", title:"UAP Debrief Footage — Middle East [May 2026]",     location:"Middle East",       year:2026, agency:"VIDEO", size:255197962,  localFile:"video_2605_DOD_111719833_DOD_111719833.mp4" },
+  { id:"DOD-V47", dvidshubId:"111719835", title:"UAP Observation — Arabian Gulf [May 2026]",        location:"Arabian Gulf",      year:2026, agency:"VIDEO", size:80311198,   localFile:"video_2605_DOD_111719835_DOD_111719835.mp4" },
+  { id:"DOD-V48", dvidshubId:"111719847", title:"Multi-Object Track — Persian Gulf [May 2026]",     location:"Persian Gulf",      year:2026, agency:"VIDEO", size:152414120,  localFile:"video_2605_DOD_111719847_DOD_111719847.mp4" },
+  { id:"DOD-V49", dvidshubId:"111719850", title:"UAP Intercept — Gulf of Aden [May 2026]",          location:"Gulf of Aden",      year:2026, agency:"VIDEO", size:217729901,  localFile:"video_2605_DOD_111719850_DOD_111719850.mp4" },
+  { id:"DOD-V50", dvidshubId:"111719852", title:"UAP Scan — Unknown [May 2026]",                    location:"Unknown",           year:2026, agency:"VIDEO", size:3228019,    localFile:"video_2605_DOD_111719852_DOD_111719852.mp4" },
+
+  // Series 111720xxx — Mixed Theaters (24 clips)
+  { id:"DOD-V51", dvidshubId:"111720692", title:"UAP Approach — Iraq [May 2026]",                   location:"Iraq",              year:2026, agency:"VIDEO", size:1351938,    localFile:"video_2605_DOD_111720692_DOD_111720692.mp4" },
+  { id:"DOD-V52", dvidshubId:"111720693", title:"UAP Radar Contact — Syria [May 2026]",             location:"Syria",             year:2026, agency:"VIDEO", size:35502808,   localFile:"video_2605_DOD_111720693_DOD_111720693.mp4" },
+  { id:"DOD-V53", dvidshubId:"111720696", title:"Transmedium Event — Arabian Gulf [May 2026]",      location:"Arabian Gulf",      year:2026, agency:"VIDEO", size:161102055,  localFile:"video_2605_DOD_111720696_DOD_111720696.mp4" },
+  { id:"DOD-V54", dvidshubId:"111720698", title:"UAP Track — Mediterranean Sea [May 2026]",         location:"Mediterranean Sea", year:2026, agency:"VIDEO", size:16383076,   localFile:"video_2605_DOD_111720698_DOD_111720698.mp4" },
+  { id:"DOD-V55", dvidshubId:"111720700", title:"Fast Mover — Middle East [May 2026]",              location:"Middle East",       year:2026, agency:"VIDEO", size:14730830,   localFile:"video_2605_DOD_111720700_DOD_111720700.mp4" },
+  { id:"DOD-V56", dvidshubId:"111720720", title:"UAP Formation — Persian Gulf [May 2026]",          location:"Persian Gulf",      year:2026, agency:"VIDEO", size:37545001,   localFile:"video_2605_DOD_111720720_DOD_111720720.mp4" },
+  { id:"DOD-V57", dvidshubId:"111720731", title:"UAP Hover — Iraq [May 2026]",                      location:"Iraq",              year:2026, agency:"VIDEO", size:4876916,    localFile:"video_2605_DOD_111720731_DOD_111720731.mp4" },
+  { id:"DOD-V58", dvidshubId:"111720752", title:"UAP Signal Lock — Gulf of Aden [May 2026]",        location:"Gulf of Aden",      year:2026, agency:"VIDEO", size:3874084,    localFile:"video_2605_DOD_111720752_DOD_111720752.mp4" },
+  { id:"DOD-V59", dvidshubId:"111720765", title:"UAP Scan — Arabian Sea [May 2026]",                location:"Arabian Sea",       year:2026, agency:"VIDEO", size:2341227,    localFile:"video_2605_DOD_111720765_DOD_111720765.mp4" },
+  { id:"DOD-V60", dvidshubId:"111720775", title:"UAP Observation — Syria [May 2026]",               location:"Syria",             year:2026, agency:"VIDEO", size:77406190,   localFile:"video_2605_DOD_111720775_DOD_111720775.mp4" },
+  { id:"DOD-V61", dvidshubId:"111720809", title:"Multi-Object UAP — Middle East [May 2026]",        location:"Middle East",       year:2026, agency:"VIDEO", size:19004913,   localFile:"video_2605_DOD_111720809_DOD_111720809.mp4" },
+  { id:"DOD-V62", dvidshubId:"111720822", title:"UAP Track — Arabian Gulf [May 2026]",              location:"Arabian Gulf",      year:2026, agency:"VIDEO", size:64242509,   localFile:"video_2605_DOD_111720822_DOD_111720822.mp4" },
+  { id:"DOD-V63", dvidshubId:"111720827", title:"Fast Mover — Iran [May 2026]",                     location:"Iran",              year:2026, agency:"VIDEO", size:17681116,   localFile:"video_2605_DOD_111720827_DOD_111720827.mp4" },
+  { id:"DOD-V64", dvidshubId:"111720830", title:"UAP Engagement — Strait of Hormuz [May 2026]",     location:"Strait of Hormuz",  year:2026, agency:"VIDEO", size:76485716,   localFile:"video_2605_DOD_111720830_DOD_111720830.mp4" },
+  { id:"DOD-V65", dvidshubId:"111720843", title:"UAP Contact — Iraq [May 2026]",                    location:"Iraq",              year:2026, agency:"VIDEO", size:65464922,   localFile:"video_2605_DOD_111720843_DOD_111720843.mp4" },
+  { id:"DOD-V66", dvidshubId:"111720856", title:"UAP Detection — Syrian Airspace [May 2026]",       location:"Syria",             year:2026, agency:"VIDEO", size:57305777,   localFile:"video_2605_DOD_111720856_DOD_111720856.mp4" },
+  { id:"DOD-V67", dvidshubId:"111720857", title:"Formation Sighting — Gulf of Aden [May 2026]",     location:"Gulf of Aden",      year:2026, agency:"VIDEO", size:85350745,   localFile:"video_2605_DOD_111720857_DOD_111720857.mp4" },
+  { id:"DOD-V68", dvidshubId:"111720858", title:"UAP Intercept — Arabian Sea [May 2026]",           location:"Arabian Sea",       year:2026, agency:"VIDEO", size:45120629,   localFile:"video_2605_DOD_111720858_DOD_111720858.mp4" },
+  { id:"DOD-V69", dvidshubId:"111720861", title:"UAP Approach — Iran Corridor [May 2026]",          location:"Iran",              year:2026, agency:"VIDEO", size:42727192,   localFile:"video_2605_DOD_111720861_DOD_111720861.mp4" },
+  { id:"DOD-V70", dvidshubId:"111720883", title:"Multi-Sensor Track — Middle East [May 2026]",      location:"Middle East",       year:2026, agency:"VIDEO", size:49585917,   localFile:"video_2605_DOD_111720883_DOD_111720883.mp4" },
+  { id:"DOD-V71", dvidshubId:"111720884", title:"UAP Event — Arabian Gulf [May 2026]",              location:"Arabian Gulf",      year:2026, agency:"VIDEO", size:81014407,   localFile:"video_2605_DOD_111720884_DOD_111720884.mp4" },
+  { id:"DOD-V72", dvidshubId:"111720886", title:"Fast Mover — Strait of Hormuz [May 2026]",         location:"Strait of Hormuz",  year:2026, agency:"VIDEO", size:73606795,   localFile:"video_2605_DOD_111720886_DOD_111720886.mp4" },
+  { id:"DOD-V73", dvidshubId:"111720890", title:"UAP Scan — Persian Gulf [May 2026]",               location:"Persian Gulf",      year:2026, agency:"VIDEO", size:73016086,   localFile:"video_2605_DOD_111720890_DOD_111720890.mp4" },
+  { id:"DOD-V74", dvidshubId:"111720899", title:"UAP Observation — Gulf of Aden [May 2026]",        location:"Gulf of Aden",      year:2026, agency:"VIDEO", size:68991496,   localFile:"video_2605_DOD_111720899_DOD_111720899.mp4" },
+
+  // Series 111721xxx — Indo-Pacific Theater (7 clips)
+  { id:"DOD-V75", dvidshubId:"111721693", title:"UAP Encounter — Pacific [May 2026]",               location:"Pacific",           year:2026, agency:"VIDEO", size:157246201,  localFile:"video_2605_DOD_111721693_DOD_111721693.mp4" },
+  { id:"DOD-V76", dvidshubId:"111721698", title:"INDOPACOM UAP Track [May 2026]",                   location:"Pacific",           year:2026, agency:"VIDEO", size:261032899,  localFile:"video_2605_DOD_111721698_DOD_111721698.mp4" },
+  { id:"DOD-V77", dvidshubId:"111721711", title:"UAP Contact — East China Sea [May 2026]",          location:"East China Sea",    year:2026, agency:"VIDEO", size:164893498,  localFile:"video_2605_DOD_111721711_DOD_111721711.mp4" },
+  { id:"DOD-V78", dvidshubId:"111721737", title:"Multi-Object UAP — Pacific [May 2026]",            location:"Pacific",           year:2026, agency:"VIDEO", size:416226493,  localFile:"video_2605_DOD_111721737_DOD_111721737.mp4" },
+  { id:"DOD-V79", dvidshubId:"111721747", title:"UAP Intercept — INDOPACOM [May 2026]",             location:"Pacific",           year:2026, agency:"VIDEO", size:214071982,  localFile:"video_2605_DOD_111721747_DOD_111721747.mp4" },
+  { id:"DOD-V80", dvidshubId:"111721755", title:"UAP Approach — Japan [May 2026]",                  location:"Japan",             year:2026, agency:"VIDEO", size:33839454,   localFile:"video_2605_DOD_111721755_DOD_111721755.mp4" },
+  { id:"DOD-V81", dvidshubId:"111721758", title:"Fast Mover — Pacific [May 2026]",                  location:"Pacific",           year:2026, agency:"VIDEO", size:81701232,   localFile:"video_2605_DOD_111721758_DOD_111721758.mp4" },
 ]
 
 // GitNexus-style: compute relations between documents
@@ -333,12 +413,14 @@ export function computeCommunities(docs) {
   return { byLocation, byAgency, byEra }
 }
 
+const _allYears = [...DOCUMENTS, ...VIDEOS].map(d => d.year).filter(Number.isFinite)
+
 export const STATS = {
   totalDocs: DOCUMENTS.length,
   totalVideos: VIDEOS.length,
   agencies: [...new Set(DOCUMENTS.map(d=>d.agency))].length,
   locations: [...new Set(DOCUMENTS.map(d=>d.location).filter(l=>l!=="Unknown" && l!=="Space"))].length,
-  yearRange: [1944, 2026],
+  yearRange: [Math.min(..._allYears), Math.max(..._allYears)],
   redacted: DOCUMENTS.filter(d=>d.redacted).length,
   totalSizeGB: (DOCUMENTS.reduce((s,d)=>s+d.size,0) / 1e9).toFixed(1),
 }

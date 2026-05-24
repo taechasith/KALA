@@ -12,7 +12,7 @@ function DocCard({ doc, onClick }) {
   const sizeMB = (doc.size / 1024 / 1024).toFixed(1)
 
   const dataUrl = `${DATA_ROOT}${encodeURIComponent(doc.filename)}`
-  const thumbUrl = warGovThumb(doc.filename)
+  const thumbUrl = warGovThumb(doc.filename, doc.release || "1")
 
   return (
     <motion.div
