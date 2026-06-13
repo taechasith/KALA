@@ -241,9 +241,9 @@ function DocCard({ doc, index, onOpen }) {
             ⌬ {doc.era}
           </span>
         )}
-        {doc.release === "02" && (
+        {doc.release && doc.release !== "1" && (
           <span className="font-mono text-[0.45rem] px-1 py-0.5 rounded" style={{ color: "#22c55e", border: "1px solid rgba(34,197,94,0.3)", background: "rgba(34,197,94,0.08)" }}>
-            RELEASE 02
+            RELEASE {doc.release}
           </span>
         )}
       </div>

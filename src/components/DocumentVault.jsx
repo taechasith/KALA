@@ -1,9 +1,7 @@
 import { useState, useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { DOCUMENTS, AGENCIES, TYPES, warGovThumb } from "../data/manifest"
+import { DOCUMENTS, AGENCIES, TYPES, archiveUrl, warGovThumb } from "../data/manifest"
 import { startDecode } from "../data/decodeStore"
-
-const DATA_ROOT = import.meta.env.VITE_DATA_ROOT || "/data/"
 
 function DocCard({ doc, onClick }) {
   const agency = AGENCIES[doc.agency] || { color:"#fff", label: doc.agency, icon:"?" }
@@ -11,7 +9,7 @@ function DocCard({ doc, onClick }) {
   const sizeKB = (doc.size / 1024).toFixed(0)
   const sizeMB = (doc.size / 1024 / 1024).toFixed(1)
 
-  const dataUrl = `${DATA_ROOT}${encodeURIComponent(doc.filename)}`
+  const dataUrl = archiveUrl(doc)
   const thumbUrl = warGovThumb(doc.filename, doc.release || "1")
 
   return (
@@ -145,7 +143,7 @@ function DocModal({ doc, onClose, onDecode }) {
         {/* war.gov cover thumbnail */}
         <div className="glass rounded-lg overflow-hidden mb-4">
           <img
-            src={warGovThumb(doc.filename)}
+            src={warGovThumb(doc.filename, doc.release || "1")}
             alt={doc.title}
             loading="lazy"
             onError={e => { e.currentTarget.parentElement.style.display = "none" }}
@@ -160,7 +158,7 @@ function DocModal({ doc, onClose, onDecode }) {
 
         <div className="flex flex-col sm:flex-row gap-2">
           <a
-            href={`${DATA_ROOT}${encodeURIComponent(doc.filename)}`}
+            href={archiveUrl(doc)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 py-2.5 rounded-xl font-mono text-sm border border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/15 transition-all text-center"

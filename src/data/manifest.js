@@ -1,8 +1,19 @@
 const WAR_GOV_BASE = "https://www.war.gov/medialink/ufo/"
+const DATA_ROOT = import.meta.env?.VITE_DATA_ROOT || "/data/"
 
 export function warGovThumb(filename, release = "1") {
   const name = filename.toLowerCase().replace(/\s+/g, "-").replace(/\.(pdf|png|jpe?g)$/i, ".jpg")
   return `${WAR_GOV_BASE}release_${release}/thumbnail/${name}`
+}
+
+export function archiveUrl(item) {
+  const path = item.sourcePath || item.filename
+  return `${DATA_ROOT}${path.split("/").map(encodeURIComponent).join("/")}`
+}
+
+export function videoUrl(video) {
+  const path = video.sourcePath || (video.localFile ? `uap052226/${video.localFile}` : null)
+  return path ? `${DATA_ROOT}${path.split("/").map(encodeURIComponent).join("/")}` : null
 }
 
 export const AGENCIES = {
@@ -82,9 +93,17 @@ export const LOCATIONS = {
   "Los Alamos, New Mexico": { lat: 35.9, lng: -106.3, region: "North America" },
   "Pajarito, New Mexico":   { lat: 35.8, lng: -106.4, region: "North America" },
   "Sandia, New Mexico":     { lat: 35.1, lng: -106.5, region: "North America" },
+  "Colorado Springs, Colorado": { lat: 38.8, lng: -104.8, region: "North America" },
+  "Northeastern US":        { lat: 42.8, lng: -73.8, region: "North America" },
+  "Newark, New Jersey":     { lat: 40.7, lng: -74.2, region: "North America" },
+  "Washington State":       { lat: 47.4, lng: -120.7, region: "North America" },
+  "Himalayas":              { lat: 29.0, lng: 84.0, region: "Asia" },
+  "Budapest, Hungary":      { lat: 47.5, lng: 19.0, region: "Europe" },
+  "Australia":              { lat: -25.3, lng: 133.8, region: "Oceania" },
 }
 
 function era(year) {
+  if (!Number.isFinite(year)) return null
   if (year <= 1945) return "WWII"
   if (year <= 1960) return "POSTWAR"
   if (year <= 1979) return "COLDWAR"
@@ -92,6 +111,123 @@ function era(year) {
   if (year <= 2020) return "MODERN2"
   return "CURRENT"
 }
+
+function titleFromFilename(filename) {
+  return filename
+    .replace(/\.[^.]+$/, "")
+    .replace(/^[A-Za-z]+-UAP-[D0-9]+[-_]?/, "")
+    .replace(/^CIA-UAP-[0-9]+[-_]?/, "")
+    .replace(/^USG-UAP-[D0-9]+[-_]?/, "")
+    .replace(/_/g, " ")
+    .replace(/-/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, char => char.toUpperCase())
+}
+
+function release03Meta(filename) {
+  const prefix = filename.split(/[-_]/)[0].toUpperCase()
+  const agency = prefix === "CIA" ? "CIA" : prefix === "FBI" ? "FBI" : prefix === "NASA" ? "NASA" : prefix === "USG" ? "DOS" : "DOW"
+  const id = (filename.match(/^([A-Za-z]+-UAP-[D0-9]+)/)?.[1] || filename.match(/^(CIA-UAP-[0-9]+)/)?.[1] || filename)
+    .replace(/^DoW/, "DOW")
+  const lower = filename.toLowerCase()
+  const years = filename.match(/(?:19|20)\d{2}/g)
+  const year = years ? Number(years[years.length - 1]) : null
+  const location =
+    /coloradosprings|colorado-springs/.test(lower) ? "Colorado Springs, Colorado" :
+    /western|west/.test(lower) ? "Western US" :
+    /newark/.test(lower) ? "Newark, New Jersey" :
+    /northeastern/.test(lower) ? "Northeastern US" :
+    /washington|wa-ufo/.test(lower) ? "Washington State" :
+    /ladakh|nepal|sikkim|bhutan/.test(lower) ? "Himalayas" :
+    /budapest/.test(lower) ? "Budapest, Hungary" :
+    /ussr|soviet|sary/.test(lower) ? "USSR" :
+    /australian/.test(lower) ? "Australia" :
+    /german/.test(lower) ? "Germany" :
+    /gemini|astronaut|nasa/.test(lower) ? "Space" :
+    "Unknown"
+  const type =
+    /jpg|rendering|image|map/.test(lower) ? "photo" :
+    /correspondence/.test(lower) ? "email" :
+    /narrative|sighting|case|incident|event/.test(lower) ? "event-report" :
+    /analysis|status/.test(lower) ? "intelligence" :
+    /debriefing/.test(lower) ? "transcript" :
+    "report"
+  return { id, agency, type, year, title: titleFromFilename(filename), location }
+}
+
+const RELEASE_03_DOCUMENTS = [
+  ["CIA-UAP-002_Scientific-Advisory-Panel-on-Unidentified-Flying-Objects_Report_1952-1953.pdf", 13250859],
+  ["CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974.pdf", 46410093],
+  ["CIA-UAP-004-CASE_17708_CLOSED_AND_DR_LEON_DAVIDSON.pdf", 269741],
+  ["CIA-UAP-005-GERMAN_SCIENTISTS_ ARTICLE_ON_FLYING_DISCS.pdf", 1107431],
+  ["CIA-UAP-006_Sighting_of_Unconventional_Aircraft.pdf", 521075],
+  ["CIA-UAP-007_Current_Status_of_Unidentified_Flying_Objects_UFO_Project.pdf", 635609],
+  ["CIA-UAP-008_SPECULATIVE_PAPER_BY_N_KARDASHEV_AND_A_SAKHAROV.pdf", 419620],
+  ["CIA-UAP-009-UNKNOWN-FLYING_OBJECTS_OBERVED_OVER_BUDAPEST.pdf", 27826],
+  ["CIA-UAP-010_REPORT_ON_CONVERSATIONS_WITH_SOVIET_SCIENTISTS_ON_SUBJECT_OF_UNIDENTIFIED_FLYING_OBJECTS_IS_THE_USSR.pdf", 1673880],
+  ["CIA-UAP-011-The_Sary_Shagan_Weapons_Testing_Range.pdf", 396941],
+  ["CIA-UAP-012-Combatting_Fatigue_in_Crewmembers.pdf", 1221729],
+  ["CIA-UAP-013-Report_of_Unusual_Flying_Object_Sightings_and_Attendant_Scientific_Activity.pdf", 236547],
+  ["CIA-UAP-014_British_Activity_in_the_Field_of_Unidentified_Flying_Objects.pdf", 286099],
+  ["CIA-UAP-015-Project_Blue_Book_Special_Report_No_14.pdf", 24433155],
+  ["CIA-UAP-016-Sightings_of_Unidentified_Flying_Ojbects_in_Ladakh_Nepal_Sikkim_and_Bhutan.pdf", 372322],
+  ["CIA-UAP-017_Placement_on_High_Alert_Due_to_Perceived_Aggressive_Foreign_Posturing.pdf", 309146],
+  ["CIA-UAP-018_Report_of_Unusual_Flying_Object_Sightings_and_Attendant_Scientific_Activity.pdf", 277577],
+  ["CIA-UAP-019-Australian_Dept_of_Defense_Scientific_and_Intel_Aspects_of_the_UFO_Problem.pdf", 1417100],
+  ["DOW-UAP-D077_Unresolved-Case-Analysis-Update_Western-United-States-Event.pdf", 392347],
+  ["DOW-UAP-D078_Notional-Map_Western-United-States-Event.pdf", 585109],
+  ["DoW-UAP-D079_Narrative-1_Western-US-Event.pdf", 558749],
+  ["DoW-UAP-D080_Narrative-2_Western-US-Event.pdf", 1062294],
+  ["DoW-UAP-D081_Narrative-3_Western-US-Event.pdf", 555535],
+  ["DoW-UAP-D082_Narrative-4_Western-US-Event.pdf", 607075],
+  ["DoW-UAP-D083_Narrative-5_Western-US-Event.pdf", 579735],
+  ["DOW-UAP-D084_USArmy-Flying-Saucer-Study_1949.pdf", 10178660],
+  ["DOW-UAP-D085_Transmission-of-CIA-Scientific-Advisory-Panel-Rept_1953.pdf", 5224870],
+  ["DOW-UAP-D086_USNavy-Report-of-Flying-Discs_1948.pdf", 4486402],
+  ["DOW-UAP-D087_US-AirForce_Analysis-of-Flying-Objects-in-the-US_1-100.pdf", 85362382],
+  ["DOW-UAP-D088_US-AirForce_Analysis-of-Flying-Objects-in-the-US_101-172.pdf", 34075288],
+  ["FBI-UAP-D001_FD-302_Unresolved-UAP-Report_ColoradoSprings_2022.pdf", 383742],
+  ["FBI-UAP-D002_FD-1057_Unresolved-UAP-Report_ColoradoSprings_2022.pdf", 979904],
+  ["FBI-UAP-D003_Digital-Rendering_Unresolved-UAP-Report_ColoradoSprings_2022.pdf", 3459421],
+  ["FBI-UAP-D004_FD-1057-02_Northeastern-US_2024.pdf", 458059],
+  ["FBI-UAP-D005_FD-1057-04_Northeastern-US_2024.pdf", 417487],
+  ["FBI-UAP-D006_FD-1057-05_Northeastern-US_2024.pdf", 1020751],
+  ["FBI-UAP-D007_FD-1057-06_Northeastern-US_2024.pdf", 494378],
+  ["FBI-UAP-D008_FD-1057-07_Northeastern-US_2024.pdf", 265993],
+  ["FBI-UAP-D009_FD-302-67_Northeastern-Orb-Sighting_2026.pdf", 1059058],
+  ["FBI-UAP-D010_FD-302-71_Northeastern-Orb-Sighting_2026.pdf", 289277],
+  ["FBI-UAP-D011_DFBI-Correspondence-Referral_1949.pdf", 581575],
+  ["FBI-UAP-D012_Newark-Field-Office_1952-1967.pdf", 64461475],
+  ["FBI-UAP-D013_WA-UFO-Investigation_1952-1960.pdf", 27195556],
+  ["FBI-UAP-D014_Digital-Rendering_Incident-1-1_Western-US-Event_2023.jpg", 159866],
+  ["FBI-UAP-D015_Digital-Rendering_Incident-1-2_Western-US-Event_2023.jpg", 159943],
+  ["FBI-UAP-D016_Digital-Rendering_Incident-2-1_Western-US-Event_2023.jpg", 515380],
+  ["FBI-UAP-D017_Digital-Rendering_Incident-2-2_Western-US-Event_2023.jpg", 515758],
+  ["FBI-UAP-D018_Digital-Rendering_Incident-2-3_Western-US-Event_2023.jpg", 516279],
+  ["FBI-UAP-D019_Digital-Rendering_Incident-2-4_Western-US-Event_2023.jpg", 517724],
+  ["FBI-UAP-D020_Digital-Rendering_Incident-2-5_Western-US-Event_2023.jpg", 517863],
+  ["FBI-UAP-D021_Digital-Rendering_Incident-1-3_Western-US-Event_2023.jpg", 954999],
+  ["FBI-UAP-D022_Digital-Rendering_Incident-2-6_Western-US-Event_2023.jpg", 410345],
+  ["FBI-UAP-D023_Digital-Rendering_Incident-2-7_Western-US-Event_2023.jpg", 595554],
+  ["ICA-UAP-D001_Analysis_Colorado-Springs-UAP-Incident.pdf", 49557],
+  ["NASA-UAP-D015_Astronaut-Scientific-Debriefings_1962-1963.pdf", 103467300],
+  ["NASA-UAP-D016_Preliminary-Gemini-4-Crew-Debriefing_Part1_1965.pdf", 37882686],
+  ["NASA-UAP-D017_Preliminary-Gemini-4-Crew-Debriefing_Part2_1965.pdf", 32535399],
+  ["NASA-UAP-D018_Gemini-4_Experiment-Debriefing_1967.pdf", 160903752],
+  ["NASA-UAP-D019_Gemini-5-Technical-Debriefing_Part1_1965.pdf", 24652260],
+  ["NASA-UAP-D020_Gemini-5-Technical-Debriefing_Part2_1965.pdf", 37308319],
+  ["NASA-UAP-D021_Gemini-7-Technical-Debriefing_1965.pdf", 26709168],
+  ["NASA-UAP-D022_Gemini-9-Debriefing_1966.pdf", 85906525],
+  ["USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998.pdf", 15771408],
+].map(([filename, size]) => ({
+  ...release03Meta(filename),
+  filename,
+  size,
+  redacted: false,
+  release: "03",
+  sourcePath: `release_03_documents/${filename}`,
+}))
 
 export const DOCUMENTS = [
   // ── DOW MISSION REPORTS ──────────────────────────────────────────────────
@@ -289,7 +425,38 @@ export const DOCUMENTS = [
   { id:"DOE-D003",  agency:"DOE",  type:"report",       year:null, title:"Pajarito Astronomers — Report",                          location:"Pajarito, New Mexico",   filename:"DOE-UAP-D003_Pajarito_Astronomers.pdf",                      size:360462,   redacted:false, release:"02" },
   { id:"DOW-D17",   agency:"DOW",  type:"email",        year:null, title:"General Correspondence — Sandia National Laboratories",   location:"Sandia, New Mexico",     filename:"DOW-UAP-D017_General_Correspondence_Of_Sandia.pdf",          size:68764801, redacted:false, release:"02" },
   { id:"ODNI-D001", agency:"ODNI", type:"intelligence", year:null, title:"USPER Narrative — Senior USIC",                          location:"Unknown",                filename:"ODNI-UAP-D001_USPER_Narrative_Senior_USIC.pdf",              size:34195,    redacted:false, release:"02" },
-].map(d => ({ ...d, era: era(d.year) }))
+  ...RELEASE_03_DOCUMENTS,
+].map(d => ({
+  ...d,
+  sourcePath: d.sourcePath || (d.release === "02" ? `release_02_document_bundle/${d.filename}` : d.filename),
+  era: era(d.year),
+}))
+
+const JUNE_2026_VIDEOS = [
+  ["DOD_111764142-1920x1080-9000k.mp4", 100957993],
+  ["DOD_111764148-1920x1080-9000k.mp4", 158586764],
+  ["DOD_111764159-1920x1080-9000k.mp4", 123247302],
+  ["DOD_111764177-1920x1080-9000k.mp4", 21072448],
+  ["DOD_111764189-1920x1080-9000k.mp4", 5668557],
+  ["DOD_111764213-1920x1080-9000k.mp4", 4027867],
+  ["DOD_111764796-1920x1080-9000k.mp4", 3212901468],
+  ["DOD_111764902-1920x1080-9000k.mp4", 1281077153],
+  ["DOD_111764959-1920x1080-9000k.mp4", 72024798],
+].map(([localFile, size], index) => {
+  const dvidshubId = localFile.match(/DOD_(\d+)/)?.[1]
+  return {
+    id: `DOD-V${82 + index}`,
+    dvidshubId,
+    title: `AARO UAP Footage ${index + 1} [June 2026]`,
+    location: "Unknown",
+    year: 2026,
+    agency: "VIDEO",
+    size,
+    localFile,
+    release: "04",
+    sourcePath: `uap_videos_061226/AARO061226/${localFile}`,
+  }
+})
 
 // 24 DOD Videos (DVIDS hosted)
 export const VIDEOS = [
@@ -381,6 +548,7 @@ export const VIDEOS = [
   { id:"DOD-V79", dvidshubId:"111721747", title:"UAP Intercept — INDOPACOM [May 2026]",             location:"Pacific",           year:2026, agency:"VIDEO", size:214071982,  localFile:"video_2605_DOD_111721747_DOD_111721747.mp4" },
   { id:"DOD-V80", dvidshubId:"111721755", title:"UAP Approach — Japan [May 2026]",                  location:"Japan",             year:2026, agency:"VIDEO", size:33839454,   localFile:"video_2605_DOD_111721755_DOD_111721755.mp4" },
   { id:"DOD-V81", dvidshubId:"111721758", title:"Fast Mover — Pacific [May 2026]",                  location:"Pacific",           year:2026, agency:"VIDEO", size:81701232,   localFile:"video_2605_DOD_111721758_DOD_111721758.mp4" },
+  ...JUNE_2026_VIDEOS,
 ]
 
 // GitNexus-style: compute relations between documents

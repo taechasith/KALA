@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { VIDEOS } from "../data/manifest"
+import { VIDEOS, videoUrl } from "../data/manifest"
 
 // Real DVIDS IDs for known UAP press releases
 // IDs from PURSUE Release 1 (war.gov/ufo)
@@ -38,13 +38,10 @@ function formatSize(bytes) {
 }
 
 function VideoModal({ video, onClose }) {
-  const dvidsId = DVIDS_IDS[video.id]
+  const dvidsId = DVIDS_IDS[video.id] ?? video.dvidshubId
   const embedUrl = dvidsId ? `https://www.dvidshub.net/video/embed/${dvidsId}` : null
   const pageUrl  = dvidsId ? `https://www.dvidshub.net/video/${dvidsId}` : "https://www.dvidshub.net/search?q=UAP+unidentified"
-  const dataRoot = import.meta.env.VITE_DATA_ROOT || ""
-  const localSrc = video.localFile
-    ? (dataRoot ? `${dataRoot}uap052226/${video.localFile}` : `/data/uap052226/${video.localFile}`)
-    : null
+  const localSrc = videoUrl(video)
   const [embedFailed, setEmbedFailed] = useState(false)
 
   return (
@@ -166,7 +163,7 @@ function VideoModal({ video, onClose }) {
 }
 
 function VideoTile({ video, index, onClick }) {
-  const dvidsId = DVIDS_IDS[video.id]
+  const dvidsId = DVIDS_IDS[video.id] ?? video.dvidshubId
   const isLocal = !!video.localFile
   const hue = (index * 33) % 40 + 170
   return (
@@ -233,7 +230,7 @@ function VideoTile({ video, index, onClick }) {
 export default function VideoArchive() {
   const [playing, setPlaying] = useState(null)
   const totalSize = VIDEOS.reduce((s, v) => s + v.size, 0)
-  const withDvids = VIDEOS.filter(v => DVIDS_IDS[v.id]).length
+  const withDvids = VIDEOS.filter(v => DVIDS_IDS[v.id] ?? v.dvidshubId).length
 
   return (
     <section className="min-h-screen py-16 px-4" style={{ background: "rgba(6,17,22,0.72)" }}>
