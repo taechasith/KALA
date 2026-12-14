@@ -10,7 +10,7 @@ From `research/ospaic2027/` run:
 make reproduce
 ```
 
-The runner freezes `src/data/manifest.js` and `src/data/sightings.js`, executes E1–E6, writes `results/`, and renders SVG/PDF/300-DPI PNG figures. `validate.py` checks the release artifact set. Node, Python scientific packages, and Matplotlib are required. Lean is optional and its status is recorded in `formal/PROOF_STATUS.md`.
+The runner freezes `src/data/manifest.js` and `src/data/sightings.js`, executes E1–E6, writes `results/`, and renders SVG/PDF/300-DPI PNG figures. `validate.py` checks the release artifact set. Node, Python scientific packages, and Matplotlib are required. The current release contains no formal-proof artifacts; mathematical claims are stated as conventional conditional arguments and computational claims are supported by the saved outputs.
 
 ## Scope and readiness
 

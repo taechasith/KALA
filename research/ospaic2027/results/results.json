@@ -1,13 +1,13 @@
 {
   "E1": {
     "exact_unique_signatures": 100,
-    "interpretation": "A new whole-record signature can be assembled from recurring categorical parts; this is not evidence of an external generator.",
-    "mean_hamming_to_diagonal": 1.1750972762645915,
-    "mean_jaccard_to_diagonal": 0.7823976283120253,
-    "median_hamming_to_diagonal": 1.0,
+    "interpretation": "Adjacent archive rows are compared; this does not establish diagonal novelty or an external generator.",
+    "mean_hamming_to_next_record": 1.1750972762645915,
+    "mean_jaccard_to_next_record": 0.6257179914767463,
+    "median_hamming_to_next_record": 1.0,
     "records": 257,
-    "shannon_entropy_bits": 2.578999111628998,
-    "signature_dimensions": 96
+    "signature_dimensions": 96,
+    "signature_entropy_bits": 5.886833445545533
   },
   "E2": {
     "connectivity_original_cells": 76,
@@ -49,7 +49,7 @@
       "7": 353
     },
     "flexibility_ratio_30day_over_exact": 7.1568627450980395,
-    "leap_day_policy": "mapped to day 59 in a non-leap reference year; circular distance on 365 days",
+    "leap_day_policy": "February 29 is excluded; circular distance on a 365-day reference year",
     "month_only_coverage_months": 12,
     "observed_date_count": 52,
     "year_associations": {
@@ -137,7 +137,6 @@
     "tfidf_cosine_centroid": 0.028158470466500204
   },
   "E6": {
-    "alpha": 0.01,
     "criteria_and_survivors": [
       [
         "shared_year",
@@ -156,13 +155,13 @@
         7
       ]
     ],
-    "hallucination_threshold": "not reached as a calibrated causal threshold; score is computational pattern availability only",
-    "null_ci95": [
-      434.675,
-      756.1
+    "limitation": "first two criteria are not nested; permutation is record-level and ignores event dependence",
+    "null_cross_source_year_location_mean": 27.185,
+    "null_simulation_interval_95": [
+      14.0,
+      44.025000000000006
     ],
-    "null_cross_source_year_location_mean": 574.615,
-    "threshold_definition": "minimum criterion index with score >= alpha; alpha=1% of eligible record pairs"
+    "threshold": "not computed"
   },
   "data_audit": {
     "agency_counts": {
