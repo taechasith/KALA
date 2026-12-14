@@ -1,0 +1,2 @@
+Warning: fs was declared with const; use let for reassignable variables.
+4A1988A4C1A3BC7FE1F56A612DB4BF62E95E4FD1A94CABC3CD9F6122CFC2A30  KALA-research-v1.0.0.zip
