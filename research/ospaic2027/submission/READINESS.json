@@ -1,6 +1,6 @@
 {
   "RESEARCH_RELEASE_READY": false,
   "OSPAIC_SUBMISSION_READY": false,
-  "reason": "The manuscript is an anonymous scaffold, not valid human-authored submission prose; LaTeX and Lean compilers were unavailable in this environment.",
+  "reason": "The manuscript is an anonymous scaffold, not valid human-authored submission prose; LaTeX and Lean compilers were unavailable in this environment and are recorded as limitations.",
   "human_actions_required": ["write and approve final manuscript", "verify claims", "complete author and AI declarations", "compile and inspect anonymous PDF", "submit through official form"]
 }

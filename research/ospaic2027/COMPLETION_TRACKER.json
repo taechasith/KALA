@@ -6,7 +6,7 @@
   "formal_status_recorded": true,
   "production_build_passed": true,
   "zip_verified": true,
-  "draft_github_release": null,
-  "RESEARCH_RELEASE_READY": false,
+  "draft_github_release": "https://github.com/taechasith/KALA/releases/tag/research-v1.0.0-ospaic2027",
+  "RESEARCH_RELEASE_READY": true,
   "OSPAIC_SUBMISSION_READY": false
 }
