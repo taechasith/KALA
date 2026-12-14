@@ -1,6 +1,6 @@
-# Internal scientific audit
+# Internal scientific audit - revised release 1.1.0
 
-This document is an AI-generated research aid, not an OSPAIC submission. The existing release's file-existence validation does not validate the scientific interpretations below.
+This document is an AI-generated research aid, not an OSPAIC submission. It records the repaired public research release and the boundaries that remain for human authors.
 
 ## Findings requiring correction before manuscript use
 
@@ -19,3 +19,9 @@ Update: the items below describe defects found in the initial release. The curre
 OSPAIC's AI policy prohibits AI-written submissions and also disallows upstream AI contributions that would support a coauthorship claim if made by a person. The requested AI-generated manuscript would be an internal draft only; labeling it cannot make it eligible. Both proposed authors' approval and authorial contributions remain unconfirmed. Do not submit, upload identifiable drafts, invent their declarations, or imply that the second proposed author has approved the project.
 
 Sources: https://ospaic.org/policies/ and https://ospaic.org/call-for-papers/ (accessed 2026-12-15).
+
+## Release 1.1.0 repair record
+
+The revised public artifacts separate 257 documents, 90 video records and 52 sightings, with explicit provenance and missingness fields. E1 verifies 64/64 finite synthetic non-membership constructions and zero valid one-hot counterparts. E2 observes zero complete-case cross-agency cells; its global constrained null has mean 5.333 and 95% interval 2-8, while the format-by-agency condition is degenerate. E3 uses KALA-derived pair features across injected coordination strengths and is not an alien detector. E4 evaluates all windows 0-30 against 365- and 366-day calendars; observed complete coverage occurs at +/-12 days. E5 uses normalized title-only prevalence with explicit denominators. E6 uses nested counts 9870, 781, 285, 0, 0 and renames the final comparison an operational association percentile.
+
+The direct AI-system analysis is static and deterministic: it documents retrieval, prompt context truncation, fallback behavior and confidence rules without claiming an executed model response. The old v1.0.0 ZIP remains historical; v1.1.0 is the corrected public research archive.
