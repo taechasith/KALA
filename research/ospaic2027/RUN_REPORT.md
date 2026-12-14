@@ -3,12 +3,12 @@
 Execution date: 2026-12-15 (Asia/Bangkok)
 Branch: `research/ospaic2027`
 Baseline commit: `96350e3c90efc2552319d6a6368664e590a2d28a`
-Research commit: `1936407877bb83e306853564a58b514b4385c289`
+Research commit: pending final reconciliation commit.
 Research tag: `research-v1.0.0-ospaic2027`
-Draft GitHub Release: https://github.com/taechasith/KALA/releases/tag/untagged-5e90ad23dab6d545abd9
+Draft GitHub Release: https://github.com/taechasith/KALA/releases/tag/research-v1.0.0-ospaic2027
 Seed: `20261215`
 Dataset SHA-256 (archive snapshot): `866a37fcd08dc30d6bae0e00655067cbbbe7a71d0872f40c57274e170a92442c`
-Package SHA-256: pending final deterministic package regeneration.
+Package SHA-256: `06BA357D11D469D1D451E579092C2D186AA392C7E5D3F4935B524722F8C1CC75`
 
 Analysis and validation passed. The checkout contains 257 archive records, 52 historical sightings, and 58 Khao Kala records. E3 ROC-AUC was 0.770426; E4 exact date coverage was 51/365 and ±14-day coverage was 365/365; E5 TF-IDF centroid cosine was 0.028158; E6 retained 7 strict cross-source year/location pairs. Figures were generated as SVG, PDF, and 300-DPI PNG and the first-page scaffold PDF render was visually inspected. The production `npm run build` passed.
 
