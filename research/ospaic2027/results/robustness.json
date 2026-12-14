@@ -1,0 +1,11 @@
+{
+  "alternative_coding": "title+location lexical motif coding",
+  "calibration_separation": "E3 independent calibration and evaluation simulations",
+  "duplicate_sensitivity": "source rows retained; heuristic collisions reported, not collapsed",
+  "multiple_comparisons": "descriptive experiments; E2 empirical null p-value reported without confirmatory familywise claim",
+  "negative_findings": [
+    "no extraterrestrial causation is identified",
+    "E6 threshold is not a psychological hallucination measure"
+  ],
+  "seed": 20261215
+}

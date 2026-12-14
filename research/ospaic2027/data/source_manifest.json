@@ -1,0 +1,9 @@
+{
+  "documents": 257,
+  "frozen_at": "2026-12-15",
+  "identifiers_preserved": true,
+  "seed": 20261215,
+  "sightings": 52,
+  "source": "src/data/manifest.js and src/data/sightings.js",
+  "synthetic_transformations_separate": true
+}

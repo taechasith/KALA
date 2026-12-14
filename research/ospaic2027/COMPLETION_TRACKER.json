@@ -1,0 +1,12 @@
+{
+  "branch": "research/ospaic2027",
+  "version": "1.0.0-ospaic2027",
+  "analysis_executed": true,
+  "figures_rendered": true,
+  "formal_status_recorded": true,
+  "production_build_passed": true,
+  "zip_verified": true,
+  "draft_github_release": null,
+  "RESEARCH_RELEASE_READY": false,
+  "OSPAIC_SUBMISSION_READY": false
+}

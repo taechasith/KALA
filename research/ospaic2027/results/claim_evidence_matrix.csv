@@ -1,0 +1,7 @@
+claim_id,claim,observed_value,evidence
+E1,novel whole-record signatures can be assembled from familiar fields,100,results.json:E1
+E2,archive pattern counts are compared with 1000 randomized configurations,1000,results.json:E2
+E3,injected coordination is detectable in an independent simulation,0.7704262655289447,results.json:E3
+E4,calendar flexibility expands coverage,7.1568627450980395,results.json:E4
+E5,archival representations have measurable lexical overlap,0.028158470466500204,results.json:E5
+E6,pattern availability decays under stricter criteria,7,results.json:E6

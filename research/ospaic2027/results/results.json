@@ -1,0 +1,217 @@
+{
+  "E1": {
+    "exact_unique_signatures": 100,
+    "interpretation": "A new whole-record signature can be assembled from recurring categorical parts; this is not evidence of an external generator.",
+    "mean_hamming_to_diagonal": 1.1750972762645915,
+    "mean_jaccard_to_diagonal": 0.7823976283120253,
+    "median_hamming_to_diagonal": 1.0,
+    "records": 257,
+    "shannon_entropy_bits": 2.578999111628998,
+    "signature_dimensions": 96
+  },
+  "E2": {
+    "connectivity_original_cells": 76,
+    "disrupted": "location assignment",
+    "empirical_p_upper": 1.0,
+    "null_ci95": [
+      12.0,
+      22.0
+    ],
+    "null_configurations": 1000,
+    "null_mean_cross_source_motifs": 16.959,
+    "original_cross_source_motifs": 5,
+    "original_multi_record_cells": 33,
+    "preserved_marginals": [
+      "agency",
+      "type",
+      "year"
+    ],
+    "standardized_effect": -4.5180363043985725
+  },
+  "E3": {
+    "calibration_n": 4000,
+    "coordination_strength": 1.0,
+    "evaluation_n": 4000,
+    "false_negative_rate": 0.31915983606557374,
+    "false_positive_rate": 0.279296875,
+    "proxy_warning": "H1 is injected coordination in a simulation, not a validated extraterrestrial model.",
+    "roc_auc": 0.7704262655289447,
+    "sensitivity": 0.6808401639344263
+  },
+  "E4": {
+    "calendar_days_evaluated": 365,
+    "exact_and_window_coverage_days": {
+      "0": 51,
+      "1": 141,
+      "14": 365,
+      "3": 271,
+      "30": 365,
+      "7": 353
+    },
+    "flexibility_ratio_30day_over_exact": 7.1568627450980395,
+    "leap_day_policy": "mapped to day 59 in a non-leap reference year; circular distance on 365 days",
+    "month_only_coverage_months": 12,
+    "observed_date_count": 52,
+    "year_associations": {
+      "1938": 1,
+      "1942": 1,
+      "1947": 3,
+      "1948": 2,
+      "1949": 1,
+      "1950": 1,
+      "1951": 1,
+      "1952": 3,
+      "1953": 1,
+      "1955": 1,
+      "1956": 1,
+      "1957": 1,
+      "1959": 2,
+      "1961": 2,
+      "1964": 1,
+      "1965": 4,
+      "1966": 3,
+      "1967": 1,
+      "1968": 1,
+      "1971": 1,
+      "1973": 2,
+      "1975": 1,
+      "1977": 1,
+      "1978": 1,
+      "1979": 1,
+      "1980": 2,
+      "1981": 2,
+      "1990": 1,
+      "1994": 1,
+      "1996": 1,
+      "1997": 1,
+      "2004": 1,
+      "2006": 1,
+      "2008": 1,
+      "2019": 1,
+      "2020": 1,
+      "2021": 1
+    }
+  },
+  "E5": {
+    "controls": "source format and event duplication remain limitations; descriptions/titles are curated representations",
+    "governmental_records": 199,
+    "interpretable_motif_counts": {
+      "authority": {
+        "governmental": 1,
+        "khao_kala": 0
+      },
+      "consciousness": {
+        "governmental": 0,
+        "khao_kala": 0
+      },
+      "contact": {
+        "governmental": 0,
+        "khao_kala": 6
+      },
+      "light": {
+        "governmental": 2,
+        "khao_kala": 5
+      },
+      "observation": {
+        "governmental": 6,
+        "khao_kala": 1
+      },
+      "ritual": {
+        "governmental": 0,
+        "khao_kala": 4
+      },
+      "signals": {
+        "governmental": 1,
+        "khao_kala": 3
+      },
+      "technology": {
+        "governmental": 1,
+        "khao_kala": 0
+      },
+      "testimony": {
+        "governmental": 45,
+        "khao_kala": 1
+      }
+    },
+    "khao_kala_records": 58,
+    "tfidf_cosine_centroid": 0.028158470466500204
+  },
+  "E6": {
+    "alpha": 0.01,
+    "criteria_and_survivors": [
+      [
+        "shared_year",
+        837
+      ],
+      [
+        "shared_location",
+        5603
+      ],
+      [
+        "shared_year_location",
+        293
+      ],
+      [
+        "shared_year_location_cross_source",
+        7
+      ]
+    ],
+    "hallucination_threshold": "not reached as a calibrated causal threshold; score is computational pattern availability only",
+    "null_ci95": [
+      434.675,
+      756.1
+    ],
+    "null_cross_source_year_location_mean": 574.615,
+    "threshold_definition": "minimum criterion index with score >= alpha; alpha=1% of eligible record pairs"
+  },
+  "data_audit": {
+    "agency_counts": {
+      "ARMY": 6,
+      "CIA": 19,
+      "DOE": 3,
+      "DOS": 3,
+      "DOW": 58,
+      "FBI": 76,
+      "KHAOKALA": 58,
+      "NASA": 20,
+      "ODNI": 1,
+      "USAF": 13
+    },
+    "caveats": [
+      "photo series can be multiple representations of one event",
+      "metadata can be filename-derived",
+      "credibility labels are curated and not independently validated",
+      "description text is not original document language"
+    ],
+    "documents": 257,
+    "duplicate_identifiers": 0,
+    "exact_duplicate_rows": 0,
+    "heuristic_event_collisions": 100,
+    "khao_kala_records": 58,
+    "missing_by_field": {
+      "agency": 0,
+      "era": 99,
+      "filename": 0,
+      "id": 0,
+      "location": 0,
+      "redacted": 0,
+      "release": 188,
+      "size": 24,
+      "sourcePath": 0,
+      "title": 0,
+      "type": 0,
+      "year": 99
+    },
+    "nondeterministic_source_fields": [
+      "FBI-Photo-B* size values blanked because manifest.js generates them with Math.random()"
+    ],
+    "sightings": 52
+  },
+  "metadata": {
+    "dataset_sha256": "866a37fcd08dc30d6bae0e00655067cbbbe7a71d0872f40c57274e170a92442c",
+    "n_documents": 257,
+    "n_sightings": 52,
+    "null_configurations": 1000,
+    "seed": 20261215
+  }
+}
