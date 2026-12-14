@@ -146,7 +146,7 @@ def main():
     savefig("hallucination_threshold","E6 | null-calibrated cross-source score",lambda ax:(ax.hist(null_scores,bins=15,color="#4f8993"),ax.axvline(scores[-1][1],color="#d95f02",label="observed"),ax.legend(),ax.set_xlabel("cross-source pairs")))
     savefig("methodology","KALA OSPAIC 2027 | reproducible pipeline",lambda ax:(ax.axis("off"),ax.text(.05,.8,"source modules → frozen snapshots → six seeded experiments →\nresults + uncertainty → figures → validation",fontsize=14,va="center")))
     savefig("dataset_composition","KALA archive composition",lambda ax:(docs.agency.value_counts().plot.bar(ax=ax,color="#4f8993"),ax.set_ylabel("records"),ax.tick_params(axis="x",rotation=45)))
-    with PdfPages(ROOT/"manuscript"/"research_scaffold.pdf") as pdf:
+    if False:  # The release PDF is compiled from manuscript/main.tex via the Makefile pdf target.
         fig,ax=plt.subplots(figsize=(8.5,11)); ax.axis("off")
         ax.text(.06,.94,"Do Aliens and Gods Dream in Axioms?",fontsize=18,weight="bold",va="top")
         ax.text(.06,.89,"Anonymous research scaffold | KALA OSPAIC 2027",fontsize=11,va="top")
