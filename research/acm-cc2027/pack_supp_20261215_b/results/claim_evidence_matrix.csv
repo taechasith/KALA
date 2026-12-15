@@ -1,0 +1,6 @@
+claim,evidence
+Hidden axiom,results.json:I
+Finite diagonalization,results.json:II
+Calendar maximum-gap verification,results.json:IV
+Nested constraint relaxation,results.json:VI
+AI context selection,results.json:AI_SYSTEM

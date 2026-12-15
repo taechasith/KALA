@@ -1,0 +1,134 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{7}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Boden(2009)]%
+        {boden2009}
+\bibfield{author}{\bibinfo{person}{Margaret~A. Boden}.}
+  \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Computer Models of Creativity}.
+\newblock \bibinfo{journal}{\emph{AI Magazine}} \bibinfo{volume}{30},
+  \bibinfo{number}{3} (\bibinfo{year}{2009}), \bibinfo{pages}{23--34}.
+\newblock
+\href{https://doi.org/10.1609/aimag.v30i3.2254}{doi:\nolinkurl{10.1609/aimag.v30i3.2254}}
+
+
+\bibitem[D'Amour et~al\mbox{.}(2022)]%
+        {damour2022}
+\bibfield{author}{\bibinfo{person}{Alexander D'Amour},
+  \bibinfo{person}{Katherine Heller}, \bibinfo{person}{Dan Moldovan},
+  \bibinfo{person}{Ben Adlam}, \bibinfo{person}{Babak Alipanahi},
+  \bibinfo{person}{Alex Beutel}, {et~al\mbox{.}}}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Underspecification Presents Challenges for
+  Credibility in Modern Machine Learning}.
+\newblock \bibinfo{journal}{\emph{Journal of Machine Learning Research}}
+  \bibinfo{volume}{23}, \bibinfo{number}{226} (\bibinfo{year}{2022}),
+  \bibinfo{pages}{1--61}.
+\newblock
+\urldef\tempurl%
+\url{https://www.jmlr.org/papers/volume23/20-1335/20-1335.pdf}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Frich et~al\mbox{.}(2019)]%
+        {frich2019}
+\bibfield{author}{\bibinfo{person}{Jonas Frich}, \bibinfo{person}{Hanne
+  Buisman}, \bibinfo{person}{Jens Riegelsberger}, {et~al\mbox{.}}}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Mapping the Landscape of Creativity Support Tools
+  in HCI}. In \bibinfo{booktitle}{\emph{Proceedings of CHI}}.
+\newblock
+\href{https://doi.org/10.1145/3290605.3300619}{doi:\nolinkurl{10.1145/3290605.3300619}}
+
+
+\bibitem[Shneiderman(2007)]%
+        {shneiderman2007}
+\bibfield{author}{\bibinfo{person}{Ben Shneiderman}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Creativity Support Tools: Accelerating Discovery
+  and Innovation}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{50},
+  \bibinfo{number}{12} (\bibinfo{year}{2007}), \bibinfo{pages}{20--32}.
+\newblock
+\href{https://doi.org/10.1145/1323688.1323689}{doi:\nolinkurl{10.1145/1323688.1323689}}
+
+
+\bibitem[Simmons et~al\mbox{.}(2011)]%
+        {simmons2011}
+\bibfield{author}{\bibinfo{person}{Joseph~P. Simmons}, \bibinfo{person}{Leif~D.
+  Nelson}, {and} \bibinfo{person}{Uri Simonsohn}.}
+  \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{False-Positive Psychology: Undisclosed Flexibility
+  in Data Collection and Analysis Allows Presenting Anything as Significant}.
+\newblock \bibinfo{journal}{\emph{Psychological Science}} \bibinfo{volume}{22},
+  \bibinfo{number}{11} (\bibinfo{year}{2011}), \bibinfo{pages}{1359--1366}.
+\newblock
+\href{https://doi.org/10.1177/0956797611417632}{doi:\nolinkurl{10.1177/0956797611417632}}
+
+
+\bibitem[Steegen et~al\mbox{.}(2016)]%
+        {steegen2016}
+\bibfield{author}{\bibinfo{person}{Sara Steegen}, \bibinfo{person}{Francis
+  Tuerlinckx}, \bibinfo{person}{Andrew Gelman}, {and} \bibinfo{person}{Wolf
+  Vanpaemel}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Increasing Transparency Through a Multiverse
+  Analysis}.
+\newblock \bibinfo{journal}{\emph{Perspectives on Psychological Science}}
+  \bibinfo{volume}{11}, \bibinfo{number}{5} (\bibinfo{year}{2016}),
+  \bibinfo{pages}{702--712}.
+\newblock
+\href{https://doi.org/10.1177/1745691616658637}{doi:\nolinkurl{10.1177/1745691616658637}}
+
+
+\bibitem[Turing(1950)]%
+        {turing1950}
+\bibfield{author}{\bibinfo{person}{Alan~M. Turing}.}
+  \bibinfo{year}{1950}\natexlab{}.
+\newblock \showarticletitle{Computing Machinery and Intelligence}.
+\newblock \bibinfo{journal}{\emph{Mind}} \bibinfo{volume}{59},
+  \bibinfo{number}{236} (\bibinfo{year}{1950}), \bibinfo{pages}{433--460}.
+\newblock
+\href{https://doi.org/10.1093/mind/LIX.236.433}{doi:\nolinkurl{10.1093/mind/LIX.236.433}}
+
+
+\end{thebibliography}

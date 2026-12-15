@@ -5,5 +5,7 @@
   "seed": 20261215,
   "sightings": 52,
   "source": "src/data/manifest.js and src/data/sightings.js",
-  "synthetic_transformations_separate": true
+  "synthetic_transformations_separate": true,
+  "units_separate": true,
+  "videos": 90
 }

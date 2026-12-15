@@ -1,37 +1,26 @@
 experiment,metric,value
-E1,records,257
-E1,signature_dimensions,96
-E1,exact_unique_signatures,100
-E1,mean_hamming_to_next_record,1.1750972762645915
-E1,median_hamming_to_next_record,1.0
-E1,mean_jaccard_to_next_record,0.6257179914767463
-E1,signature_entropy_bits,5.886833445545533
-E1,interpretation,Adjacent archive rows are compared; this does not establish diagonal novelty or an external generator.
-E2,original_cross_source_motifs,5
-E2,original_multi_record_cells,33
-E2,null_mean_cross_source_motifs,16.959
-E2,empirical_p_upper,1.0
-E2,standardized_effect,-4.5180363043985725
-E2,connectivity_original_cells,76
-E2,null_configurations,1000
-E2,disrupted,location assignment
-E3,calibration_n,4000
-E3,evaluation_n,4000
-E3,coordination_strength,1.0
-E3,roc_auc,0.7704262655289447
-E3,false_positive_rate,0.279296875
-E3,false_negative_rate,0.31915983606557374
-E3,sensitivity,0.6808401639344263
-E3,proxy_warning,"H1 is injected coordination in a simulation, not a validated extraterrestrial model."
-E4,calendar_days_evaluated,365
-E4,month_only_coverage_months,12
-E4,observed_date_count,52
-E4,leap_day_policy,February 29 is excluded; circular distance on a 365-day reference year
-E4,flexibility_ratio_30day_over_exact,7.1568627450980395
-E5,khao_kala_records,58
-E5,governmental_records,199
-E5,tfidf_cosine_centroid,0.028158470466500204
-E5,controls,source format and event duplication remain limitations; descriptions/titles are curated representations
-E6,null_cross_source_year_location_mean,27.185
-E6,threshold,not computed
-E6,limitation,first two criteria are not nested; permutation is record-level and ignores event dependence
+E1,library_size,64
+E1,encoding,binary one-hot concatenation; counterparts synthetic
+E1,constructed_non_members,64
+E1,valid_one_hot_counterparts,0
+E1,mean_hamming,1.0
+E1,library_unique_signatures,32
+E1,random_baseline_unique_mean,32.0
+E1,interpretation,finite diagonal construction; not an infinite theorem or observed archive signature
+E2,eligible_records,141
+E2,observed_cross_agency_cells,0
+E3,feature_source,"KALA document pair features: temporal, geographic, lexical Jaccard, source difference, inferred event-family match"
+E3,limitations,positive coordination is injected into archival feature pairs; not an extraterrestrial detector
+E4,complete_coverage_window_365,12
+E4,complete_coverage_window_366,12
+E4,n_distinct_occupied_dates,51
+E4,leap_day_policy,February 29 excluded when absent; 366-day reference evaluated separately
+E5,title_location_sensitivity,computed in legacy result; title-only percentages are primary
+E5,source_name_masking,True
+E5,matched_format_period_subset,not estimated when exact type/year cells are too sparse
+E5,interpretation,"descriptive prevalence of curated metadata, not cultural or religious difference"
+E6,nested_verified,True
+E6,null_final_mean,11.46
+E6,observed_final,0
+E6,operational_association_threshold,observed percentile under 200 record-level location permutations; not a psychological or alien threshold
+E6,threshold_percentile,0.0

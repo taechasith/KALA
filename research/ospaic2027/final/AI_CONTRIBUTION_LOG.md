@@ -1,0 +1,3 @@
+# AI contribution log — internal
+
+Codex inspected repository source and existing research artifacts, identified errors in the initial analysis, modified computational code, reran analyses, and wrote internal research notes. Any prose or abstract produced by Codex is AI-generated and is intended solely for internal research review. AI is not listed as an author. Both proposed human authors must independently determine whether their contributions and the full history of AI assistance satisfy the venue's authorship and AI policies. No declaration has been signed and no manuscript has been submitted.

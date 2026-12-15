@@ -1,7 +1,7 @@
 claim_id,claim,observed_value,evidence
-E1,distinct categorical archive signatures,100,results.json:E1
-E2,location permutations evaluated,1000,results.json:E2
-E3,ROC-AUC for a specified synthetic mean-shift model,0.7704262655289447,results.json:E3
-E4,ratio of 30-day to exact non-leap calendar coverage,7.1568627450980395,results.json:E4
-E5,cosine of curated title-location TF-IDF centroids,0.028158470466500204,results.json:E5
-E6,cross-agency same-year-location record pairs,7,results.json:E6
+E1,finite binary diagonal counterparts verified as non-members,64,results.json:E1
+E2,complete-case alternative nulls evaluated,4000,results.json:E2
+E3,archive-feature simulation strength conditions,5,results.json:E3
+E4,minimum non-leap window for complete coverage,12,results.json:E4
+E5,title-only normalized motif prevalence,9,results.json:E5
+E6,nested final distinct-event-family pairs,0,results.json:E6
