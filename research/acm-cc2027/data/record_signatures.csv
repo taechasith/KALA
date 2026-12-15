@@ -1,0 +1,258 @@
+id,source_type,signature,agency,type,year,location
+DOW-D3,original,DOW|mission-report|2020.0|Arabian Gulf,DOW,mission-report,2020.0,Arabian Gulf
+DOW-D4,original,DOW|mission-report|2020.0|Arabian Gulf,DOW,mission-report,2020.0,Arabian Gulf
+DOW-D5,original,DOW|mission-report|2020.0|Arabian Gulf,DOW,mission-report,2020.0,Arabian Gulf
+DOW-D6,original,DOW|mission-report|2020.0|Arabian Gulf,DOW,mission-report,2020.0,Arabian Gulf
+DOW-D7,original,DOW|mission-report|2020.0|Arabian Gulf,DOW,mission-report,2020.0,Arabian Gulf
+DOW-D8,original,DOW|mission-report|2025.0|Djibouti,DOW,mission-report,2025.0,Djibouti
+DOW-D10,original,DOW|mission-report|2022.0|Middle East,DOW,mission-report,2022.0,Middle East
+DOW-D12,original,DOW|mission-report|2022.0|Iraq,DOW,mission-report,2022.0,Iraq
+DOW-D14,original,DOW|mission-report|2022.0|Iraq,DOW,mission-report,2022.0,Iraq
+DOW-D16,original,DOW|mission-report|2022.0|Syria,DOW,mission-report,2022.0,Syria
+DOW-D18,original,DOW|mission-report|2022.0|Iraq,DOW,mission-report,2022.0,Iraq
+DOW-D19,original,DOW|mission-report|2023.0|Syria,DOW,mission-report,2023.0,Syria
+DOW-D20,original,DOW|mission-report|2023.0|Iraq,DOW,mission-report,2023.0,Iraq
+DOW-D23,original,DOW|mission-report|2023.0|UAE,DOW,mission-report,2023.0,UAE
+DOW-D25,original,DOW|mission-report|2024.0|Greece,DOW,mission-report,2024.0,Greece
+DOW-D27,original,DOW|mission-report|2023.0|UAE,DOW,mission-report,2023.0,UAE
+DOW-D28,original,DOW|mission-report|2024.0|East China Sea,DOW,mission-report,2024.0,East China Sea
+DOW-D32,original,DOW|mission-report|2024.0|Syria,DOW,mission-report,2024.0,Syria
+DOW-D33,original,DOW|mission-report|2023.0|Greece,DOW,mission-report,2023.0,Greece
+DOW-D35,original,DOW|mission-report|2023.0|Greece,DOW,mission-report,2023.0,Greece
+DOW-D48,original,DOW|report|1996.0|Unknown,DOW,report,1996.0,Unknown
+DOW-D49,original,DOW|launch-summary|2000.0|Unknown,DOW,launch-summary,2000.0,Unknown
+DOW-D54,original,DOW|mission-report||Mediterranean Sea,DOW,mission-report,,Mediterranean Sea
+DOW-D55,original,DOW|mission-report|2016.0|Syria,DOW,mission-report,2016.0,Syria
+DOW-D57,original,DOW|mission-report|2020.0|Gulf of Aden,DOW,mission-report,2020.0,Gulf of Aden
+DOW-D60,original,DOW|mission-report|2020.0|Persian Gulf,DOW,mission-report,2020.0,Persian Gulf
+DOW-D61,original,DOW|mission-report|2020.0|Persian Gulf,DOW,mission-report,2020.0,Persian Gulf
+DOW-D62,original,DOW|mission-report|2020.0|Strait of Hormuz,DOW,mission-report,2020.0,Strait of Hormuz
+DOW-D63,original,DOW|mission-report|2020.0|Strait of Hormuz,DOW,mission-report,2020.0,Strait of Hormuz
+DOW-D64,original,DOW|mission-report|2020.0|Iran,DOW,mission-report,2020.0,Iran
+DOW-D65,original,DOW|mission-report|2020.0|Persian Gulf,DOW,mission-report,2020.0,Persian Gulf
+DOW-D74,original,DOW|mission-report|2023.0|Syria,DOW,mission-report,2023.0,Syria
+DOW-D75,original,DOW|mission-report|2024.0|Gulf of Aden,DOW,mission-report,2024.0,Gulf of Aden
+DOW-D38,original,DOW|range-fouler|2020.0|Middle East,DOW,range-fouler,2020.0,Middle East
+DOW-D42,original,DOW|range-fouler|2023.0|Japan,DOW,range-fouler,2023.0,Japan
+DOW-D44,original,DOW|range-fouler|2020.0|Arabian Sea,DOW,range-fouler,2020.0,Arabian Sea
+DOW-D56,original,DOW|range-fouler|2020.0|Arabian Sea,DOW,range-fouler,2020.0,Arabian Sea
+DOW-D58,original,DOW|range-fouler|2020.0|Unknown,DOW,range-fouler,2020.0,Unknown
+DOW-D50,original,DOW|email|2025.0|Pacific,DOW,email,2025.0,Pacific
+DOW-D51,original,DOW|email|2023.0|Pacific,DOW,email,2023.0,Pacific
+DOW-D52,original,DOW|email|2024.0|Unknown,DOW,email,2024.0,Unknown
+DOW-PR20,original,DOW|press-release||Unknown,DOW,press-release,,Unknown
+FBI-SKETCH,original,FBI|composite-sketch|2024.0|Unknown,FBI,composite-sketch,2024.0,Unknown
+FBI-A1,original,FBI|photo||Unknown,FBI,photo,,Unknown
+FBI-A2,original,FBI|photo||Unknown,FBI,photo,,Unknown
+FBI-A3,original,FBI|photo||Unknown,FBI,photo,,Unknown
+FBI-A4,original,FBI|photo||Unknown,FBI,photo,,Unknown
+FBI-A5,original,FBI|photo||Unknown,FBI,photo,,Unknown
+FBI-A6,original,FBI|photo||Unknown,FBI,photo,,Unknown
+FBI-A7,original,FBI|photo||Unknown,FBI,photo,,Unknown
+FBI-A8,original,FBI|photo||Unknown,FBI,photo,,Unknown
+FBI-B1,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B2,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B3,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B4,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B5,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B6,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B7,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B8,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B9,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B10,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B11,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B12,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B13,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B14,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B15,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B16,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B17,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B18,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B19,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B20,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B21,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B22,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B23,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+FBI-B24,original,FBI|photo-series||Unknown,FBI,photo-series,,Unknown
+NASA-D1,original,NASA|transcript|1969.0|Space,NASA,transcript,1969.0,Space
+NASA-D2,original,NASA|transcript|1972.0|Space,NASA,transcript,1972.0,Space
+NASA-D4,original,NASA|transcript|1969.0|Space,NASA,transcript,1969.0,Space
+NASA-D5,original,NASA|transcript|1973.0|Space,NASA,transcript,1973.0,Space
+NASA-D6,original,NASA|transcript|1973.0|Space,NASA,transcript,1973.0,Space
+NASA-D7,original,NASA|transcript|1973.0|Space,NASA,transcript,1973.0,Space
+NASA-VM1,original,NASA|photo|1969.0|Space,NASA,photo,1969.0,Space
+NASA-VM2,original,NASA|photo|1969.0|Space,NASA,photo,1969.0,Space
+NASA-VM3,original,NASA|photo|1969.0|Space,NASA,photo,1969.0,Space
+NASA-VM4,original,NASA|photo|1969.0|Space,NASA,photo,1969.0,Space
+NASA-VM5,original,NASA|photo|1969.0|Space,NASA,photo,1969.0,Space
+NASA-VM6,original,NASA|photo|1972.0|Space,NASA,photo,1972.0,Space
+DOS-D1,original,DOS|cable|1985.0|Papua New Guinea,DOS,cable,1985.0,Papua New Guinea
+DOS-D2,original,DOS|cable|1994.0|Kazakhstan,DOS,cable,1994.0,Kazakhstan
+059-11,original,USAF|intelligence||Unknown,USAF,intelligence,,Unknown
+059-12,original,USAF|intelligence||Unknown,USAF,intelligence,,Unknown
+059-13,original,USAF|intelligence||Unknown,USAF,intelligence,,Unknown
+USAF-59A,original,USAF|intelligence|1963.0|Unknown,USAF,intelligence,1963.0,Unknown
+USAF-59B,original,USAF|intelligence||Unknown,USAF,intelligence,,Unknown
+USAF-INC-1-100,original,USAF|incident-summary||Unknown,USAF,incident-summary,,Unknown
+USAF-INC-101-172,original,USAF|incident-summary||Unknown,USAF,incident-summary,,Unknown
+USAF-INC-173-233,original,USAF|incident-summary||Unknown,USAF,incident-summary,,Unknown
+ARMY-GEN-1946,original,ARMY|intelligence|1946.0|Unknown,ARMY,intelligence,1946.0,Unknown
+ARMY-GEN-1948,original,ARMY|intelligence|1948.0|Unknown,ARMY,intelligence,1948.0,Unknown
+ARMY-GER-1944,original,ARMY|intelligence|1944.0|Germany,ARMY,intelligence,1944.0,Germany
+ARMY-INT-1948,original,ARMY|intelligence|1948.0|Unknown,ARMY,intelligence,1948.0,Unknown
+ARMY-NUM,original,ARMY|intelligence||Unknown,ARMY,intelligence,,Unknown
+ARMY-DISC-1949,original,ARMY|intelligence|1949.0|Unknown,ARMY,intelligence,1949.0,Unknown
+FBI-62HQ-1,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-2,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-3,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-4,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-5,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-6,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-7,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-8,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-9,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-10,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-S130,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-S153,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-S164,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-S220,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-S403,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-S438,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-S449,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-62HQ-SA,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-65A,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+FBI-65B,original,FBI|intelligence||Unknown,FBI,intelligence,,Unknown
+SERIAL-3,original,USAF|intelligence||Unknown,USAF,intelligence,,Unknown
+SERIAL-4,original,USAF|intelligence||Unknown,USAF,intelligence,,Unknown
+SERIAL-5,original,USAF|intelligence||Unknown,USAF,intelligence,,Unknown
+USPER-1,original,DOW|statement||Unknown,DOW,statement,,Unknown
+EVENT-WUS,original,DOW|event-report|2026.0|Western US,DOW,event-report,2026.0,Western US
+UFO-DEFENSE,original,USAF|intelligence||Unknown,USAF,intelligence,,Unknown
+255-T763,original,USAF|transcript||Unknown,USAF,transcript,,Unknown
+KK-001,original,KHAOKALA|newspaper|2005.0|Thailand,KHAOKALA,newspaper,2005.0,Thailand
+KK-002,original,"KHAOKALA|photo-series|1998.0|Bangkok, Thailand",KHAOKALA,photo-series,1998.0,"Bangkok, Thailand"
+KK-003,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+KK-004,original,"KHAOKALA|photo|1999.0|Nakhon Sawan, Thailand",KHAOKALA,photo,1999.0,"Nakhon Sawan, Thailand"
+KK-005,original,"KHAOKALA|photo-series|1997.0|Bangkok, Thailand",KHAOKALA,photo-series,1997.0,"Bangkok, Thailand"
+KK-006,original,"KHAOKALA|photo|1999.0|Nakhon Sawan, Thailand",KHAOKALA,photo,1999.0,"Nakhon Sawan, Thailand"
+KK-007,original,"KHAOKALA|photo-series|1998.0|Bangkok, Thailand",KHAOKALA,photo-series,1998.0,"Bangkok, Thailand"
+KK-008,original,"KHAOKALA|photo-series|1998.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1998.0,"Nakhon Sawan, Thailand"
+KK-009,original,"KHAOKALA|photo-series|2006.0|Bangkok, Thailand",KHAOKALA,photo-series,2006.0,"Bangkok, Thailand"
+KK-010,original,KHAOKALA|photo-series|1997.0|Thailand,KHAOKALA,photo-series,1997.0,Thailand
+KK-011,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+KK-012,original,KHAOKALA|photo-series|1997.0|Thailand,KHAOKALA,photo-series,1997.0,Thailand
+KK-013,original,"KHAOKALA|photo-series|1997.0|Sing Buri, Thailand",KHAOKALA,photo-series,1997.0,"Sing Buri, Thailand"
+KK-014,original,"KHAOKALA|photo|1999.0|Nakhon Sawan, Thailand",KHAOKALA,photo,1999.0,"Nakhon Sawan, Thailand"
+KK-015,original,"KHAOKALA|photo-series|1999.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1999.0,"Nakhon Sawan, Thailand"
+KK-016,original,"KHAOKALA|photo-series|1997.0|Sing Buri, Thailand",KHAOKALA,photo-series,1997.0,"Sing Buri, Thailand"
+KK-017,original,"KHAOKALA|photo-series|1998.0|Bangkok, Thailand",KHAOKALA,photo-series,1998.0,"Bangkok, Thailand"
+KK-018,original,KHAOKALA|photo-series|1997.0|Thailand,KHAOKALA,photo-series,1997.0,Thailand
+KK-019,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+KK-020,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+KK-021,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+KK-022,original,"KHAOKALA|photo-series|1998.0|Bangkok, Thailand",KHAOKALA,photo-series,1998.0,"Bangkok, Thailand"
+KK-023,original,"KHAOKALA|photo-series|1998.0|Bangkok, Thailand",KHAOKALA,photo-series,1998.0,"Bangkok, Thailand"
+KK-024,original,KHAOKALA|newspaper|2005.0|Thailand,KHAOKALA,newspaper,2005.0,Thailand
+KK-025,original,KHAOKALA|newspaper|2005.0|Thailand,KHAOKALA,newspaper,2005.0,Thailand
+KK-026,original,"KHAOKALA|photo-series|2006.0|Bangkok, Thailand",KHAOKALA,photo-series,2006.0,"Bangkok, Thailand"
+KK-027,original,"KHAOKALA|photo-series|2006.0|Bangkok, Thailand",KHAOKALA,photo-series,2006.0,"Bangkok, Thailand"
+KK-028,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+KK-029,original,"KHAOKALA|photo|1998.0|Nakhon Sawan, Thailand",KHAOKALA,photo,1998.0,"Nakhon Sawan, Thailand"
+KK-030,original,"KHAOKALA|photo-series|1998.0|Bangkok, Thailand",KHAOKALA,photo-series,1998.0,"Bangkok, Thailand"
+KK-031,original,"KHAOKALA|photo-series|1998.0|Bangkok, Thailand",KHAOKALA,photo-series,1998.0,"Bangkok, Thailand"
+KK-032,original,"KHAOKALA|photo|1999.0|Nakhon Sawan, Thailand",KHAOKALA,photo,1999.0,"Nakhon Sawan, Thailand"
+KK-033,original,"KHAOKALA|photo-series|1998.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1998.0,"Nakhon Sawan, Thailand"
+KK-034,original,"KHAOKALA|photo-series|2006.0|Bangkok, Thailand",KHAOKALA,photo-series,2006.0,"Bangkok, Thailand"
+KK-035,original,"KHAOKALA|photo-series|1997.0|Bangkok, Thailand",KHAOKALA,photo-series,1997.0,"Bangkok, Thailand"
+KK-036,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+KK-037,original,"KHAOKALA|photo-series|1997.0|Bangkok, Thailand",KHAOKALA,photo-series,1997.0,"Bangkok, Thailand"
+KK-038,original,"KHAOKALA|photo|1999.0|Nakhon Sawan, Thailand",KHAOKALA,photo,1999.0,"Nakhon Sawan, Thailand"
+KK-039,original,"KHAOKALA|photo-series|2006.0|Bangkok, Thailand",KHAOKALA,photo-series,2006.0,"Bangkok, Thailand"
+KK-040,original,"KHAOKALA|photo-series|1997.0|Bangkok, Thailand",KHAOKALA,photo-series,1997.0,"Bangkok, Thailand"
+KK-041,original,KHAOKALA|newspaper|1998.0|Thailand,KHAOKALA,newspaper,1998.0,Thailand
+KK-042,original,"KHAOKALA|photo-series|1999.0|Phetchaburi, Thailand",KHAOKALA,photo-series,1999.0,"Phetchaburi, Thailand"
+KK-043,original,"KHAOKALA|photo-series|1997.0|Bangkok, Thailand",KHAOKALA,photo-series,1997.0,"Bangkok, Thailand"
+KK-044,original,"KHAOKALA|photo|1999.0|Nakhon Sawan, Thailand",KHAOKALA,photo,1999.0,"Nakhon Sawan, Thailand"
+KK-045,original,"KHAOKALA|photo-series|1998.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1998.0,"Nakhon Sawan, Thailand"
+KK-046,original,"KHAOKALA|photo-series|1998.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1998.0,"Nakhon Sawan, Thailand"
+KK-047,original,"KHAOKALA|photo|1999.0|Nakhon Sawan, Thailand",KHAOKALA,photo,1999.0,"Nakhon Sawan, Thailand"
+KK-048,original,"KHAOKALA|photo|1999.0|Nakhon Sawan, Thailand",KHAOKALA,photo,1999.0,"Nakhon Sawan, Thailand"
+KK-049,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+KK-050,original,"KHAOKALA|photo-series|1998.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1998.0,"Nakhon Sawan, Thailand"
+KK-051,original,"KHAOKALA|photo-series|2006.0|Bangkok, Thailand",KHAOKALA,photo-series,2006.0,"Bangkok, Thailand"
+KK-052,original,"KHAOKALA|photo-series|2006.0|Bangkok, Thailand",KHAOKALA,photo-series,2006.0,"Bangkok, Thailand"
+KK-053,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+KK-054,original,"KHAOKALA|photo-series|2006.0|Bangkok, Thailand",KHAOKALA,photo-series,2006.0,"Bangkok, Thailand"
+KK-055,original,"KHAOKALA|photo-series|1997.0|Bangkok, Thailand",KHAOKALA,photo-series,1997.0,"Bangkok, Thailand"
+KK-056,original,"KHAOKALA|photo-series|1999.0|Phetchaburi, Thailand",KHAOKALA,photo-series,1999.0,"Phetchaburi, Thailand"
+KK-057,original,"KHAOKALA|photo-series|1999.0|Phetchaburi, Thailand",KHAOKALA,photo-series,1999.0,"Phetchaburi, Thailand"
+KK-058,original,"KHAOKALA|photo-series|1997.0|Nakhon Sawan, Thailand",KHAOKALA,photo-series,1997.0,"Nakhon Sawan, Thailand"
+CIA-D001,original,CIA|intelligence|1973.0|USSR,CIA,intelligence,1973.0,USSR
+DOE-D001,original,"DOE|photo||PANTEX Plant, Texas",DOE,photo,,"PANTEX Plant, Texas"
+DOE-D002,original,"DOE|email||Los Alamos, New Mexico",DOE,email,,"Los Alamos, New Mexico"
+DOE-D003,original,"DOE|report||Pajarito, New Mexico",DOE,report,,"Pajarito, New Mexico"
+DOW-D17,original,"DOW|email||Sandia, New Mexico",DOW,email,,"Sandia, New Mexico"
+ODNI-D001,original,ODNI|intelligence||Unknown,ODNI,intelligence,,Unknown
+CIA-UAP-002,original,CIA|report|1953.0|Unknown,CIA,report,1953.0,Unknown
+CIA-UAP-003,original,CIA|report|1974.0|Unknown,CIA,report,1974.0,Unknown
+CIA-UAP-004,original,CIA|event-report||Unknown,CIA,event-report,,Unknown
+CIA-UAP-005,original,CIA|report||Germany,CIA,report,,Germany
+CIA-UAP-006,original,CIA|event-report||Unknown,CIA,event-report,,Unknown
+CIA-UAP-007,original,CIA|intelligence||Unknown,CIA,intelligence,,Unknown
+CIA-UAP-008,original,CIA|report||Unknown,CIA,report,,Unknown
+CIA-UAP-009,original,"CIA|report||Budapest, Hungary",CIA,report,,"Budapest, Hungary"
+CIA-UAP-010,original,CIA|report||USSR,CIA,report,,USSR
+CIA-UAP-011,original,CIA|report||USSR,CIA,report,,USSR
+CIA-UAP-012,original,CIA|report||Unknown,CIA,report,,Unknown
+CIA-UAP-013,original,CIA|event-report||Unknown,CIA,event-report,,Unknown
+CIA-UAP-014,original,CIA|report||Unknown,CIA,report,,Unknown
+CIA-UAP-015,original,CIA|report||Unknown,CIA,report,,Unknown
+CIA-UAP-016,original,CIA|event-report||Himalayas,CIA,event-report,,Himalayas
+CIA-UAP-017,original,CIA|report||Unknown,CIA,report,,Unknown
+CIA-UAP-018,original,CIA|event-report||Unknown,CIA,event-report,,Unknown
+CIA-UAP-019,original,CIA|report||Australia,CIA,report,,Australia
+DOW-UAP-D077,original,DOW|event-report||Western US,DOW,event-report,,Western US
+DOW-UAP-D078,original,DOW|photo||Western US,DOW,photo,,Western US
+DOW-UAP-D079,original,DOW|event-report||Western US,DOW,event-report,,Western US
+DOW-UAP-D080,original,DOW|event-report||Western US,DOW,event-report,,Western US
+DOW-UAP-D081,original,DOW|event-report||Western US,DOW,event-report,,Western US
+DOW-UAP-D082,original,DOW|event-report||Western US,DOW,event-report,,Western US
+DOW-UAP-D083,original,DOW|event-report||Western US,DOW,event-report,,Western US
+DOW-UAP-D084,original,DOW|report|1949.0|Unknown,DOW,report,1949.0,Unknown
+DOW-UAP-D085,original,DOW|report|1953.0|Unknown,DOW,report,1953.0,Unknown
+DOW-UAP-D086,original,DOW|report|1948.0|Unknown,DOW,report,1948.0,Unknown
+DOW-UAP-D087,original,DOW|intelligence||Unknown,DOW,intelligence,,Unknown
+DOW-UAP-D088,original,DOW|intelligence||Unknown,DOW,intelligence,,Unknown
+FBI-UAP-D001,original,"FBI|report|2022.0|Colorado Springs, Colorado",FBI,report,2022.0,"Colorado Springs, Colorado"
+FBI-UAP-D002,original,"FBI|report|2022.0|Colorado Springs, Colorado",FBI,report,2022.0,"Colorado Springs, Colorado"
+FBI-UAP-D003,original,"FBI|photo|2022.0|Colorado Springs, Colorado",FBI,photo,2022.0,"Colorado Springs, Colorado"
+FBI-UAP-D004,original,FBI|report|2024.0|Northeastern US,FBI,report,2024.0,Northeastern US
+FBI-UAP-D005,original,FBI|report|2024.0|Northeastern US,FBI,report,2024.0,Northeastern US
+FBI-UAP-D006,original,FBI|report|2024.0|Northeastern US,FBI,report,2024.0,Northeastern US
+FBI-UAP-D007,original,FBI|report|2024.0|Northeastern US,FBI,report,2024.0,Northeastern US
+FBI-UAP-D008,original,FBI|report|2024.0|Northeastern US,FBI,report,2024.0,Northeastern US
+FBI-UAP-D009,original,FBI|event-report|2026.0|Northeastern US,FBI,event-report,2026.0,Northeastern US
+FBI-UAP-D010,original,FBI|event-report|2026.0|Northeastern US,FBI,event-report,2026.0,Northeastern US
+FBI-UAP-D011,original,FBI|email|1949.0|Unknown,FBI,email,1949.0,Unknown
+FBI-UAP-D012,original,"FBI|report|1967.0|Newark, New Jersey",FBI,report,1967.0,"Newark, New Jersey"
+FBI-UAP-D013,original,FBI|report|1960.0|Washington State,FBI,report,1960.0,Washington State
+FBI-UAP-D014,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+FBI-UAP-D015,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+FBI-UAP-D016,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+FBI-UAP-D017,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+FBI-UAP-D018,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+FBI-UAP-D019,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+FBI-UAP-D020,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+FBI-UAP-D021,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+FBI-UAP-D022,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+FBI-UAP-D023,original,FBI|photo|2023.0|Western US,FBI,photo,2023.0,Western US
+ICA-UAP-D001,original,"DOW|event-report||Colorado Springs, Colorado",DOW,event-report,,"Colorado Springs, Colorado"
+NASA-UAP-D015,original,NASA|transcript|1963.0|Space,NASA,transcript,1963.0,Space
+NASA-UAP-D016,original,NASA|transcript|1965.0|Space,NASA,transcript,1965.0,Space
+NASA-UAP-D017,original,NASA|transcript|1965.0|Space,NASA,transcript,1965.0,Space
+NASA-UAP-D018,original,NASA|transcript|1967.0|Space,NASA,transcript,1967.0,Space
+NASA-UAP-D019,original,NASA|transcript|1965.0|Space,NASA,transcript,1965.0,Space
+NASA-UAP-D020,original,NASA|transcript|1965.0|Space,NASA,transcript,1965.0,Space
+NASA-UAP-D021,original,NASA|transcript|1965.0|Space,NASA,transcript,1965.0,Space
+NASA-UAP-D022,original,NASA|transcript|1966.0|Space,NASA,transcript,1966.0,Space
+USG-UAP-D001,original,DOS|email|1998.0|Unknown,DOS,email,1998.0,Unknown

@@ -1,0 +1,17 @@
+{
+  "actual_model_executed_in_audit": false,
+  "association_validity": "meta-analysis asks for related records without an explicit null or event-provenance check",
+  "causal_justification": "confidence is model output except the metadata-only branch capped below 0.4; no causal-identification procedure is implemented",
+  "context_completeness": "the AI catalog includes documents but not separate videos or curated sightings",
+  "files": [
+    "api/analyze.js",
+    "api/meta-analyze.js"
+  ],
+  "selection_rules": [
+    "selected document IDs or full DOCUMENTS catalog",
+    "content.substring(0,40000)",
+    "image/video frames when supplied",
+    "metadata-only assessment for undecoded records"
+  ],
+  "source_grounding": "document metadata is inserted into prompts; text is truncated to 40,000 characters and binary PDFs fall back to filename clues"
+}
